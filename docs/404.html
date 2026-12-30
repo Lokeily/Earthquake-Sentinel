@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — 页面未找到 · 地震哨兵 Dianguard</title>
+  <meta name="description" content="你访问的页面不存在。返回地震哨兵 Dianguard 首页或前往下载页面。">
+  <meta name="theme-color" content="#050508">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/ic_launcher.png">
+  <link rel="canonical" href="https://lokeily.github.io/Earthquake-Sentinel/404.html">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page-404 { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 22px; position: relative; z-index: 2; }
+    .e404-code { font-size: clamp(96px, 18vw, 200px); font-weight: 900; letter-spacing: -0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.18); margin-bottom: 10px; }
+    .e404-title { font-size: clamp(24px, 4vw, 36px); margin: 0 0 14px; }
+    .e404-desc { color: var(--text-muted); max-width: 460px; margin: 0 auto 34px; font-size: 16px; }
+    .e404-actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  </style>
+</head>
+<body class="page-404-body">
+  <canvas id="wave-canvas"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="page-404">
+    <div class="e404-code">404</div>
+    <h1 class="e404-title">地震波走丢了</h1>
+    <p class="e404-desc">这个页面可能已被移除、合并，或者你输入的地址有误。别担心，倒计时还没开始。</p>
+    <div class="e404-actions">
+      <a class="btn btn-primary" href="index.html">返回首页</a>
+      <a class="btn btn-secondary" href="index.html#download">下载 APK</a>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

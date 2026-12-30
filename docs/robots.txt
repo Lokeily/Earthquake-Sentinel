@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lokeily.github.io/Earthquake-Sentinel/sitemap.xml

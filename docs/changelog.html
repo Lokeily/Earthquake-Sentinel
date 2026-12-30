@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>版本更新 — 地震哨兵 Dianguard</title>
-  <meta name="description" content="地震哨兵 Dianguard 的版本更新记录。本站下载按钮实时指向最新 Release，你下载到的永远是最新版。">
+  <meta name="description" content="地震哨兵 Dianguard 的版本更新记录。可查看 GitHub 最新发布及历史更新记录。">
   <link rel="icon" type="image/png" href="assets/ic_launcher.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -37,9 +37,11 @@
     <div class="container">
       <header class="changelog-header">
         <h1>版本更新</h1>
-        <p class="lead">地震哨兵每次发版都会同步到这里。本站下载按钮实时指向列表中的<strong>最新版本</strong>，你拿到的永远是最新版。</p>
+        <p class="lead">此处从 GitHub 同步地震哨兵的版本更新记录。</p>
       </header>
 
+      <p id="release-fallback-notice" class="release-error" hidden>实时更新记录暂不可用。下方为历史快照，请以 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub 最新发布</a>为准。</p>
+      <noscript><p class="release-error">JavaScript 未开启，请直接查看 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub 最新发布</a>。</p></noscript>
       <div id="release-list" class="release-list">
         <div class="release-loading">正在加载更新记录…</div>
       </div>
@@ -74,6 +76,11 @@
 
   <script type="application/json" id="fallback-releases">
   [
+    {
+      "tag": "v1.4.10",
+      "date": "2026-11-24",
+      "notes": "新增服务器时钟校准。这是最后一个大型功能版本，后续仍会维护。"
+    },
     {
       "tag": "v1.4.3",
       "date": "2026-08-28",

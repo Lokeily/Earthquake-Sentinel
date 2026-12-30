@@ -528,13 +528,13 @@
       if (apkUrl) a.href = apkUrl;
     });
     const mainLabel = document.querySelector('.download .dl-label');
-    if (mainLabel) mainLabel.textContent = '下载 Dianguard v' + ver;
+    if (mainLabel && apkUrl) mainLabel.textContent = '下载 Dianguard v' + ver;
     const badge = document.querySelector('[data-release-badge]');
     if (badge) badge.textContent = 'Android 版 v' + ver + ' 已发布';
     const apkEl = document.querySelector('[data-release-apkname]');
     if (apkEl && apkName) apkEl.textContent = apkName.name;
     const sizeEl = document.querySelector('[data-release-size]');
-    if (sizeEl && size) sizeEl.textContent = String(Math.max(1, Math.round(size / 1e6)));
+    if (sizeEl && size) sizeEl.textContent = '（约 ' + Math.max(1, Math.round(size / 1e6)) + ' MB）';
     const line = document.querySelector('[data-release-version-line]');
     if (line) line.innerHTML = '当前最新版本 <strong>v' + ver + '</strong> · 发布于 ' + date;
   }
@@ -577,7 +577,7 @@
     return html;
   }
 
-  function renderChangelog(releases) {
+  function renderChangelog(releases, isSnapshot = false) {
     const list = document.getElementById('release-list');
     if (!list) return;
     if (!releases || !releases.length) {
@@ -594,7 +594,7 @@
         ? '<p class="release-dl"><a class="btn btn-secondary btn-small" href="' + dl + '" target="_blank" rel="noopener">下载此版本 APK</a></p>'
         : '';
       const latest = i === 0 ? ' latest' : '';
-      const badge = i === 0 ? '<span class="release-badge">最新</span>' : '';
+      const badge = i === 0 && !isSnapshot ? '<span class="release-badge">最新</span>' : '';
       return '<article class="release-card' + latest + ' reveal">' +
         '<div class="release-head">' +
           '<span class="release-version">v' + ver + '</span>' + badge +
@@ -617,7 +617,7 @@
           tag_name: r.tag, name: r.tag, published_at: r.date + 'T00:00:00Z',
           body: r.notes, assets: [], prerelease: false, draft: false
         }));
-        renderChangelog(mapped);
+        renderChangelog(mapped, true);
       }
     } catch (e) { /* ignore */ }
   }
@@ -653,7 +653,12 @@
       })
       .catch(() => {
         // 失败时：首页保持静态默认值，更新页用内嵌快照兜底
-        if (document.getElementById('release-list')) loadFallback();
+        const releaseList = document.getElementById('release-list');
+        if (releaseList) {
+          loadFallback();
+          const notice = document.getElementById('release-fallback-notice');
+          if (notice) notice.hidden = false;
+        }
       });
   }
 
