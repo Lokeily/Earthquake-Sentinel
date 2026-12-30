@@ -10,7 +10,7 @@
 [![Tests](https://img.shields.io/badge/tests-84%20passed-2ea043)](#82-测试)
 [![License](https://img.shields.io/badge/license-Apache--2.0-orange)](#10-许可声明)
 
-[官网](https://lokeily.github.io/dianguard-site/) · [下载最新版](https://github.com/Lokeily/Earthquake-Sentinel/releases) · [更新日志](https://github.com/Lokeily/Earthquake-Sentinel/releases)
+[官网](https://lokeily.github.io/Earthquake-Sentinel/) · [下载最新版](https://github.com/Lokeily/Earthquake-Sentinel/releases) · [更新日志](https://github.com/Lokeily/Earthquake-Sentinel/releases)
 
 </div>
 
