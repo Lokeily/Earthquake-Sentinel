@@ -1,29 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>版本更新 — 地震哨兵 Dianguard</title>
-  <meta name="description" content="地震哨兵 Dianguard 的版本更新记录。可查看 GitHub 最新发布及历史更新记录。">
-  <link rel="icon" type="image/png" href="assets/ic_launcher.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="page-changelog">
-  <div class="scroll-progress"><i></i></div>
-  <canvas id="wave-canvas"></canvas>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <nav class="nav" id="site-nav">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f4"><title>版本更新 · 地震哨兵</title><meta name="description" content="逐版阅读真实发布说明，区分历史设计和当前实现。"><meta property="og:title" content="版本更新 · 地震哨兵"><meta property="og:description" content="逐版阅读真实发布说明，区分历史设计和当前实现。"><meta property="og:image" content="https://lokeily.github.io/Earthquake-Sentinel/assets/og-cover.png"><link rel="icon" href="assets/ic_launcher.png"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script></head><body><a class="skip" href="#main">跳至正文</a><header class="siteheader"><nav class="nav" id="site-nav">
     <a class="nav-logo" href="index.html">
-      <img src="assets/ic_launcher.png" alt="地震哨兵">
+      <img src="assets/ic_launcher.png" alt="">
       <span>地震哨兵</span>
     </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
+    <button class="nav-toggle" id="nav-toggle" aria-controls="nav-links" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
     <div class="nav-links" id="nav-links">
       <a href="index.html">首页</a>
       <a href="features.html">功能</a>
       <a href="how.html">技术原理</a>
-      <a href="changelog.html" class="active">版本更新</a>
+      <a href="changelog.html" class="active" aria-current="page">版本更新</a>
       <a href="disclaimer.html">免责声明</a>
       <span class="nav-sep"></span>
       <a class="nav-github" href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener" aria-label="GitHub 仓库">
@@ -31,83 +17,4 @@
       </a>
       <a class="nav-cta" href="index.html#download">下载 APK</a>
     </div>
-  </nav>
-
-  <main class="changelog-section">
-    <div class="container">
-      <header class="changelog-header">
-        <h1>版本更新</h1>
-        <p class="lead">此处从 GitHub 同步地震哨兵的版本更新记录。</p>
-      </header>
-
-      <p id="release-fallback-notice" class="release-error" hidden>实时更新记录暂不可用。下方为历史快照，请以 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub 最新发布</a>为准。</p>
-      <noscript><p class="release-error">JavaScript 未开启，请直接查看 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub 最新发布</a>。</p></noscript>
-      <div id="release-list" class="release-list">
-        <div class="release-loading">正在加载更新记录…</div>
-      </div>
-
-      <div class="changelog-actions">
-        <a class="btn btn-secondary" href="https://github.com/Lokeily/Earthquake-Sentinel/releases" target="_blank" rel="noopener">在 GitHub 查看全部 Release</a>
-        <a class="btn btn-primary" href="index.html#download">前往下载</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/ic_launcher.png" alt="">
-        <div>
-          <strong>地震哨兵 Dianguard</strong>
-          <p>开源 Android 地震预警应用 · 仅供学习与研究使用</p>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">首页</a>
-        <a href="features.html">功能详解</a>
-        <a href="how.html">技术原理</a>
-        <a href="changelog.html">版本更新</a>
-        <a href="disclaimer.html">免责声明</a>
-        <a href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="footer-copy">© 2026 地震哨兵 Dianguard · 地震预警信息源自中国地震台网中心（经公共聚合转发），请以官方渠道为准。</p>
-    </div>
-  </footer>
-
-  <script type="application/json" id="fallback-releases">
-  [
-    {
-      "tag": "v1.4.10",
-      "date": "2026-11-24",
-      "notes": "新增服务器时钟校准。这是最后一个大型功能版本，后续仍会维护。"
-    },
-    {
-      "tag": "v1.4.3",
-      "date": "2026-08-28",
-      "notes": "回归初衷：移除融合引擎，先到先发（首报烈度达标立即告警）；接入 ICL 官方 1s 增量实时与 CENC 官方目录；Wolfx 故障自动 HTTP 降级；告警页对齐 ICL / 国家标准（等级横幅 + 倒计时提示横幅 + 分级避险指引）。"
-    },
-    {
-      "tag": "v1.3.2",
-      "date": "2026-08-05",
-      "notes": "融合引擎 v2.4 完整版 + 内存泄漏修复。详见 GitHub Release 页面查看完整更新说明。"
-    },
-    {
-      "tag": "v1.3.1",
-      "date": "2026-08-04",
-      "notes": "预警等级对齐中国地震局官方标准（本地预估烈度）。详见 GitHub Release 页面查看完整更新说明。"
-    },
-    {
-      "tag": "v1.2.0",
-      "date": "2026-08-03",
-      "notes": "告警系统重构 + 数据源升级。详见 GitHub Release 页面查看完整更新说明。"
-    },
-    {
-      "tag": "v1.1.0",
-      "date": "2026-08-01",
-      "notes": "早期稳定版。详见 GitHub Release 页面查看完整更新说明。"
-    }
-  ]
-  </script>
-  <script src="app.js"></script>
-</body>
-</html>
+  </nav></header><main id="main"><header class="shell pagehead"><div class="folio">03 / 04 <span></span>RELEASE JOURNAL</div><h1>变化，有迹可循。</h1><p class="intro-text">从最早的多源预警，到如今的首报响应。这些是 GitHub 上公开发布的版本，不把每次内部改动都算作一次发布。</p><div class="headmark" aria-hidden="true">R.</div></header><div class="shell journal"><aside class="release-note"><p class="eyebrow">MAINTENANCE NOTE</p><h2>功能定型。<br>维护继续。</h2><p>v1.4.10 是项目声明的最终功能版本。下载文件、校对发布日期或查看此后修复，请以 GitHub Releases 为准。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases">全部官方发布 ↗</a></aside><div class="release-list"><article id="v1.4.10"><time datetime="2026-11-24T07:33:36Z">2026-11-24 UTC</time><div><p class="tag">v1.4.10</p><h2>进入维护期</h2><p>不再进行大的功能迭代，仍跟进数据通道与设备兼容性。对旧设备，项目保留现有功能；对可用的新设备，优先选择官方系统预警。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.4.10">原始发布说明 ↗</a></div></article><article id="v1.4.3"><time datetime="2026-08-27T18:26:16Z">2026-08-27 UTC</time><div><p class="tag">v1.4.3</p><h2>首报不再等第二源</h2><p>移除原来的等待融合窗口；首报达到本地烈度阈值时即可响应。引入 ICL 官方增量轮询与 CENC 官方历史目录。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.4.3">原始发布说明 ↗</a></div></article><article id="v1.3.2"><time datetime="2026-08-05T21:34:47Z">2026-08-05 UTC</time><div><p class="tag">v1.3.2</p><h2>修复融合实现与常驻内存问题</h2><p>实际装入当时的完整融合引擎，并修正长期运行中的内存泄漏。该融合策略后来在 v1.4.3 被替换。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.3.2">原始发布说明 ↗</a></div></article><article id="v1.3.1"><time datetime="2026-08-04T17:30:22Z">2026-08-04 UTC</time><div><p class="tag">v1.3.1</p><h2>把告警颜色还给本地烈度</h2><p>全屏提醒按本地预估烈度分级，修正了此前按震级着色易产生的误解。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.3.1">原始发布说明 ↗</a></div></article><article id="v1.3.0"><time datetime="2026-08-04T17:06:10Z">2026-08-04 UTC</time><div><p class="tag">v1.3.0</p><h2>尝试多源融合</h2><p>曾采用多源交叉验证与融合窗口。这是历史方案，不代表当前版本的判定方式。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.3.0">原始发布说明 ↗</a></div></article><article id="v1.2.0"><time datetime="2026-08-03T00:25:08Z">2026-08-03 UTC</time><div><p class="tag">v1.2.0</p><h2>从震级转向本地影响</h2><p>告警阈值改用本地烈度估计，调整告警流程并引入三段式真人录音提示。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.2.0">原始发布说明 ↗</a></div></article><article id="v1.1.0"><time datetime="2026-08-01T19:54:29Z">2026-08-01 UTC</time><div><p class="tag">v1.1.0</p><h2>建立早期基础</h2><p>多来源预警、OLED 深色模式和使用声明进入发布版本。</p><a class="textlink" href="https://github.com/Lokeily/Earthquake-Sentinel/releases/tag/v1.1.0">原始发布说明 ↗</a></div></article></div></div><div class="shell onward"><a href="how.html"><small>← PREVIOUS</small><strong>技术原理</strong></a><a href="disclaimer.html"><small>NEXT →</small><strong>使用边界</strong></a></div></main><footer class="shell sitefoot"><div><img src="assets/ic_launcher.png" alt=""><strong>地震哨兵</strong><span>Dianguard</span></div><p>个人开源项目 · 非官方预警发布机构</p><a href="https://github.com/Lokeily/Earthquake-Sentinel">GitHub ↗</a><a href="disclaimer.html">使用声明</a></footer></body></html>
