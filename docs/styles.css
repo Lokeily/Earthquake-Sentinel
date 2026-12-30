@@ -2091,3 +2091,108 @@ footer { border-top:1px solid #89dce32a; }
 }
 
 .how-num { background:linear-gradient(135deg,#0b65ba,#155183); }
+
+/* Dawn / refreshed editorial landing page — a light hero above a dark, measured tech story. */
+.dawn-home .nav-logo img { box-shadow:0 4px 12px #0005; }
+.dawn-home .dawn-hero {
+  width:calc(100% - 48px);
+  margin:calc(var(--nav-h) + 24px) auto 0;
+  min-height:0;
+  padding:clamp(38px,5vw,74px) clamp(30px,5vw,76px);
+  gap:clamp(26px,4vw,66px);
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  align-items:center;
+  border:1px solid rgba(195,237,238,.95);
+  border-radius:clamp(25px,3vw,44px);
+  background:radial-gradient(ellipse at 8% 5%,#fff 0,transparent 44%),radial-gradient(ellipse at 90% 100%,#ddedff 0,transparent 60%),linear-gradient(140deg,#eefbfb,#e2f5ef 53%,#edf4ff);
+  color:#112b3b;
+  box-shadow:0 38px 105px #0005,0 0 72px #78d5d723;
+  overflow:hidden;
+}
+.dawn-home .dawn-hero .hero-content { max-width:none; }
+.dawn-home .dawn-hero .hero-kicker { color:#20665e; font-weight:800; }
+.dawn-home .dawn-hero .hero-kicker-mark { background:linear-gradient(90deg,#006fbc,#159879); box-shadow:none; }
+.dawn-home .dawn-hero .hero-badge { color:#1d645d; background:#daf6eb; border-color:#9dd5c5; }
+.dawn-home .dawn-hero .hero-title { font-size:clamp(50px,6.9vw,88px); line-height:1.02; color:#102a3c; letter-spacing:-.045em; margin:0 0 24px; }
+.dawn-home .dawn-hero .gradient-text { background:linear-gradient(110deg,#075b9c,#0e7e70,#2353ad,#075b9c); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.dawn-home .dawn-hero .hero-subtitle { color:#37566a; max-width:510px; }
+.dawn-home .dawn-hero .btn-secondary { background:#fff9; border-color:#8eb6c3; color:#183b4d; box-shadow:none; }
+.dawn-home .dawn-hero .btn-secondary:hover { background:#fff; border-color:#2a8c99; }
+.dawn-home .dawn-hero .hero-note { color:#3e5d6d; }
+.dawn-home .dawn-hero .hero-note a,.dawn-home .maintenance-note a { color:#08669a; text-decoration:underline; }
+.dawn-home .maintenance-note { color:#345967; background:#cdeee7a0; border-color:#87c4bf; }
+.dawn-home .maintenance-note strong,.dawn-home .maintenance-icon { color:#0b6b5a; }
+.dawn-home .hero-quicklinks { margin-top:20px; }
+.dawn-home .hero-quicklinks a { border-color:#8cbfc1; color:#187a78; }
+.dawn-home .hero-quicklinks a span { color:#254b59; }
+.dawn-home .hero-quicklinks a:hover { color:#074d8b; border-color:#0c8197; }
+.dawn-home .dawn-stage { position:relative; min-width:0; max-width:100%; isolation:isolate; overflow:hidden; border:1px solid #37667d; padding:15px 18px; border-radius:30px; background:radial-gradient(ellipse at 75% 12%,#22566a 0,transparent 53%),linear-gradient(138deg,#102a3d,#061521 72%); box-shadow:0 22px 48px #2346544a; }
+.dawn-home .dawn-stage .signal-field { inset:0; border-radius:0; }
+.dawn-home .stage-head,.dawn-home .stage-footer { display:flex; justify-content:space-between; gap:8px; width:100%; color:#a5ced5; font:650 10px/1.3 ui-monospace,SFMono-Regular,monospace; position:relative; z-index:2; letter-spacing:.08em; }
+.dawn-home .stage-head { padding-bottom:5px; border-bottom:1px solid #89cdd22e; }
+.dawn-home .stage-footer { padding-top:8px; border-top:1px solid #89cdd22e; }
+.stage-code { color:#83f0cf; }
+.dawn-home .dawn-stage .phone { width:clamp(248px,25vw,300px); height:535px; border-width:8px; border-radius:38px; animation:float-y 8s ease-in-out infinite; margin:0 auto; }
+.dawn-home .dawn-stage .phone-screen { padding:35px 13px 12px; gap:10px; }
+.dawn-home .dawn-stage .alert-card { padding:13px 12px; }
+.dawn-home .dawn-stage .alert-mag { font-size:clamp(23px,2vw,28px); }
+.dawn-home .dawn-stage .alert-eta { min-height:94px; }
+.dawn-home .dawn-stage .home-preview { padding:12px; }
+.dawn-home .dawn-stage .demo-feedback { margin-top:7px; }
+.dawn-home .dawn-stage .demo-caption { padding:5px 10px; font-size:11px; }
+.dawn-bridge { margin:24px auto 0; }
+.dawn-bridge-grid { display:grid; grid-template-columns:repeat(3,1fr) auto; gap:16px; align-items:center; padding-top:20px; padding-bottom:20px; border-radius:24px; border:1px solid #a4e8db29; background:linear-gradient(100deg,#123447a3,#102034aa); }
+.dawn-bridge-grid > div { position:relative; padding:5px 14px 5px 36px; }
+.dawn-bridge-grid > div > span { position:absolute; left:0; top:10px; color:#8ef2cf; font:700 11px/1.5 ui-monospace,monospace; }
+.dawn-bridge-grid > div strong { font-size:17px; }
+.dawn-bridge-grid > div p { font-size:12px; color:var(--text-muted); margin:2px 0 0; }
+.bridge-link { font-size:13px; color:#b0f5e4; padding:12px 14px; border:1px solid #92e4d54a; border-radius:100px; display:inline-flex; gap:12px; align-items:center; }
+.bridge-link:hover { text-decoration:none; background:#164a52; }
+.dawn-home .sources .section-title,.dawn-home .features .section-title { text-align:left; max-width:680px; }
+.dawn-home .sources .section-eyebrow,.dawn-home .features .section-eyebrow { text-align:left; }
+.dawn-home .source-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:12px; }
+.dawn-home .source-card { min-height:148px; padding:24px; position:relative; overflow:hidden; grid-column:span 5; }
+.dawn-home .source-card:first-child,.dawn-home .source-card:last-child { grid-column:span 7; }
+.dawn-home .source-card:first-child { background:radial-gradient(ellipse at 92% 0,#237d7950,transparent 62%),linear-gradient(150deg,#17384a,#0d202d); }
+.dawn-home .source-card::after { content:""; position:absolute; right:-50px; bottom:-50px; width:170px; height:170px; border:1px solid #a1f3d02c; border-radius:50%; box-shadow:0 0 0 22px #84d9c20c,0 0 0 48px #84d9c208; pointer-events:none; }
+.dawn-home .source-url { overflow-wrap:anywhere; }
+.dawn-home .feature-grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; }
+.dawn-home .feature-card { position:relative; min-height:205px; grid-column:span 4; padding:24px; }
+.dawn-home .feature-card:nth-child(1),.dawn-home .feature-card:nth-child(2) { grid-column:span 6; min-height:220px; }
+.dawn-home .feature-card:nth-child(1) { background:radial-gradient(ellipse at 90% 0,#276a9766,transparent 66%),linear-gradient(140deg,#1b354a,#122632); }
+.dawn-home .feature-card:nth-child(2) { background:radial-gradient(ellipse at 100% 0,#218b7552,transparent 65%),linear-gradient(140deg,#173946,#10232c); }
+.dawn-home .feature-card:nth-child(6),.dawn-home .feature-card:nth-child(7) { grid-column:span 6; min-height:190px; }
+.dawn-home .feature-card h3 { font-size:clamp(17px,1.7vw,22px); }
+@media (max-width:1000px) {
+ .dawn-home .dawn-hero { grid-template-columns:1fr; width:calc(100% - 32px); padding:42px 26px; gap:28px; text-align:center; }
+ .dawn-home .dawn-hero .hero-content { width:100%; }
+ .dawn-home .dawn-stage { width:100%; max-width:490px; margin:0 auto; }
+ .dawn-home .dawn-stage .phone { width:280px; }
+ .dawn-bridge { padding:0 16px; }
+ .dawn-bridge-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:640px) {
+ .dawn-home .dawn-hero { width:calc(100% - 20px); margin-top:calc(var(--nav-h) + 10px); padding:33px 16px 16px; border-radius:27px; gap:25px; }
+ .dawn-home .dawn-hero .hero-title { font-size:clamp(45px,12vw,64px); }
+ .dawn-home .dawn-stage { border-radius:20px; padding:12px 8px; gap:10px; }
+ .dawn-home .dawn-stage .phone { width:min(260px,100%); height:535px; border-width:7px; }
+ .dawn-home .stage-head,.dawn-home .stage-footer { font-size:9px; letter-spacing:0; flex-wrap:wrap; }
+ .dawn-bridge { padding:0 10px; }
+ .dawn-bridge-grid { grid-template-columns:1fr 1fr; gap:9px; padding:15px 12px; }
+ .dawn-bridge-grid > div { padding:4px 0 4px 23px; }
+ .dawn-bridge-grid > div strong { font-size:14px; }
+ .dawn-bridge-grid > div p { font-size:11px; }
+ .bridge-link { font-size:11px; padding:9px; }
+ .dawn-home .source-grid,.dawn-home .feature-grid { grid-template-columns:1fr; }
+ .dawn-home .source-grid .source-card,.dawn-home .feature-grid .feature-card { grid-column:1; min-height:0; }
+ .dawn-home .hero-quicklinks a span { font-size:11px; }
+ .dawn-home .sources .section-title,.dawn-home .features .section-title { text-align:left; }
+}
+@media (max-width:360px) {
+ .dawn-home .dawn-hero { padding-left:12px; padding-right:12px; }
+ .dawn-home .dawn-stage .phone { height:535px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .dawn-home .dawn-stage .phone { animation:none; }
+}
