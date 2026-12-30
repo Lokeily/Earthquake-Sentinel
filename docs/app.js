@@ -3,7 +3,8 @@
 
   /* ---------- 1. 波纹背景动画 ---------- */
   const canvas = document.getElementById('wave-canvas');
-  if (canvas) {
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (canvas && !motionQuery.matches) {
     const ctx = canvas.getContext('2d');
     let width, height;
     const waves = [];
@@ -47,24 +48,70 @@
     }
     for (let i = 0; i < 8; i++) waves.push(new Wave());
 
-    (function animate() {
+    let waveFrame = 0;
+    function animate() {
+      waveFrame = 0;
+      if (document.hidden || motionQuery.matches) return;
       ctx.clearRect(0, 0, width, height);
       waves.forEach(w => { w.update(); w.draw(); });
-      requestAnimationFrame(animate);
-    })();
+      waveFrame = requestAnimationFrame(animate);
+    }
+    function syncWaves() {
+      if (waveFrame) cancelAnimationFrame(waveFrame);
+      waveFrame = 0;
+      if (!document.hidden && !motionQuery.matches) waveFrame = requestAnimationFrame(animate);
+    }
+    document.addEventListener('visibilitychange', syncWaves);
+    motionQuery.addEventListener?.('change', syncWaves);
+    syncWaves();
   }
 
-  /* ---------- 2. 首屏倒计时进度环 ---------- */
-  const countEl = document.querySelector('.alert-eta .count');
-  const ringFgEl = document.querySelector('.eta-ring-fg');
-  const C = 2 * Math.PI * 44; // r=44
+  /* ---------- 2. 用户主动启动的静音演示；不连接真实预警 ---------- */
+  const demoButton = document.getElementById('demo-play');
+  const demoFeedback = document.getElementById('demo-feedback');
+  const demoScreen = document.getElementById('alert-demo-screen');
+  const countEl = demoScreen?.querySelector('.alert-eta .count');
+  const ringFgEl = demoScreen?.querySelector('.eta-ring-fg');
+  const C = 2 * Math.PI * 44;
+  let demoTimer = null;
   let cd = 12;
   function setCountdown(n) {
-    if (countEl) countEl.textContent = n;
+    if (countEl) countEl.textContent = String(n);
     if (ringFgEl) ringFgEl.style.strokeDashoffset = (C * (1 - n / 12)).toFixed(2);
   }
-  setCountdown(12);
-  setInterval(() => { cd = cd <= 0 ? 12 : cd - 1; setCountdown(cd); }, 1000);
+  function endDemo(message, buttonText, reset = false) {
+    if (demoTimer !== null) clearInterval(demoTimer);
+    demoTimer = null;
+    demoScreen?.classList.remove('demo-playing');
+    if (reset) { cd = 12; setCountdown(cd); }
+    if (demoFeedback) demoFeedback.textContent = message;
+    if (demoButton) { demoButton.textContent = buttonText; demoButton.setAttribute('aria-pressed', 'false'); }
+  }
+  if (demoButton && demoFeedback && demoScreen) {
+    demoButton.disabled = false;
+    demoButton.setAttribute('aria-pressed', 'false');
+    setCountdown(cd);
+    demoButton.addEventListener('click', () => {
+      if (demoTimer !== null) {
+        endDemo('已停止演示；没有真实预警。', '重新演示', true);
+        return;
+      }
+      cd = 12;
+      setCountdown(cd);
+      demoScreen.classList.add('demo-playing');
+      demoButton.textContent = '结束演示';
+      demoButton.setAttribute('aria-pressed', 'true');
+      demoFeedback.textContent = '模拟倒计时进行中，无声音、无真实监测。';
+      demoTimer = setInterval(() => {
+        cd = Math.max(0, cd - 1);
+        setCountdown(cd);
+        if (cd === 0) endDemo('模拟结束 · 真实预警请以官方渠道为准。', '重新演示');
+      }, 1000);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && demoTimer !== null) endDemo('演示已暂停。', '重新演示', true);
+    });
+  }
 
   /* ---------- 3. 滚动进度条 + 导航栏悬浮态 ---------- */
   const progressBar = document.querySelector('.scroll-progress i');

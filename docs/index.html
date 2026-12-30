@@ -35,6 +35,7 @@
 
   <header id="top" class="hero">
     <div class="hero-content">
+      <div class="hero-kicker"><span class="hero-kicker-mark" aria-hidden="true"></span> DIANGUARD <span>｜</span> 地震预警 · 开源</div>
       <div class="hero-badge">
         <span class="dot level-blue"></span><span data-release-badge>Android 版已发布</span>
       </div>
@@ -54,31 +55,36 @@
         <a class="btn btn-secondary" href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener">查看 GitHub</a>
       </div>
       <p class="hero-note">完全免费 · 开源 · 仅供学习研究 · <a href="disclaimer.html">使用请先阅读免责声明</a></p>
+      <div class="maintenance-note"><span class="maintenance-icon" aria-hidden="true">↗</span><span><strong>持续维护</strong> · 不再进行大功能迭代。实际预警以官方渠道为准。<a href="changelog.html"> 查看更新</a></span></div>
+          <div class="hero-quicklinks" aria-label="快速了解"><a href="#how">01 <span>工作原理</span></a><a href="#features">02 <span>核心功能</span></a><a href="#download">03 <span>下载与安装</span></a></div>
     </div>
 
     <div class="hero-device">
+      <div class="signal-field" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+      <div class="demo-caption"><span class="demo-indicator" aria-hidden="true"></span> 界面演示 · 非实时预警</div>
       <div class="phone">
         <div class="phone-notch"></div>
-        <div class="phone-screen">
+        <div class="phone-screen" id="alert-demo-screen">
           <div class="alert-card red">
             <div class="alert-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
             </div>
-            <div class="alert-level">红色预警</div>
+            <div class="alert-level">红色预警 · 示例</div>
             <div class="alert-mag">6.4 级地震</div>
+            <div class="demo-sample">模拟数据，不代表真实地震</div>
             <div class="alert-eta">
               <svg class="eta-ring" viewBox="0 0 100 100" aria-hidden="true">
                 <circle class="eta-ring-bg" cx="50" cy="50" r="44"></circle>
                 <circle class="eta-ring-fg" cx="50" cy="50" r="44"></circle>
               </svg>
               <span class="count">12</span>
-              <span class="eta-label">秒后 S 波到达</span>
+              <span class="eta-label">秒 · 模拟倒计时</span>
             </div>
             <div class="alert-tip">就近避险 · 保护头部</div>
           </div>
           <div class="home-preview">
             <div class="status-row">
-              <span class="status-label">数据源</span>
+              <span class="status-label">示意数据源</span>
               <span class="status-value">Wolfx · BeeCLD · FAN</span>
             </div>
             <div class="source-dots">
@@ -87,7 +93,8 @@
               <span class="dot level-orange"></span>
               <span class="dot level-red"></span>
             </div>
-            <button class="mock-btn">开启预警监听</button>
+            <button class="mock-btn" id="demo-play" type="button" aria-controls="alert-demo-screen" disabled>播放 12 秒演示</button>
+            <p class="demo-feedback" id="demo-feedback" role="status">演示不会访问定位或开启预警。</p>
           </div>
         </div>
       </div>
@@ -96,6 +103,7 @@
 
   <section class="section sources">
     <div class="container">
+      <span class="section-eyebrow">01 / DATA SOURCES</span>
       <h2 class="section-title">多源实时预警，<span class="text-muted">先到先发，任一可达即触发。</span></h2>
       <div class="source-grid">
         <div class="source-card">
@@ -124,6 +132,7 @@
 
   <section id="how" class="section how">
     <div class="container">
+      <span class="section-eyebrow">02 / EARLY WARNING</span>
       <h2 class="section-title">它如何为你争取那几秒</h2>
       <p class="section-lead">从地震发生到破坏性横波抵达你脚下，往往只有几秒到几十秒。地震哨兵做的，是把这一段最宝贵的时间可视化、可行动。</p>
       <div class="how-grid">
@@ -162,6 +171,7 @@
 
   <section id="features" class="section features">
     <div class="container">
+      <span class="section-eyebrow">03 / FEATURES</span>
       <h2 class="section-title">核心功能</h2>
       <div class="feature-grid">
         <div class="feature-card">
@@ -264,8 +274,9 @@
     </div>
   </section>
 
-  <section id="screens" class="section screens">
+  <section id="screens" class="section screens" aria-label="应用界面示意（非实时数据）">
     <div class="container">
+      <span class="section-eyebrow">UI PREVIEW · 界面示意 / 非实时数据</span>
       <h2 class="section-title">界面一览</h2>
       <div class="screen-showcase">
         <div class="phone small">
@@ -382,6 +393,7 @@
 
   <section id="download" class="section download">
     <div class="container">
+      <span class="section-eyebrow">04 / GET DIANGUARD</span>
       <h2 class="section-title">安装前必看</h2>
       <p class="download-version" data-release-version-line>最新版本及发布日期以 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub Release</a> 为准</p>
       <div class="install-steps">
