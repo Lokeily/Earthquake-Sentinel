@@ -1,487 +1,99 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta name="color-scheme" content="light dark"><script>(function(){try{var k=localStorage.getItem('dianguard-theme')||'auto';var d=k==='dark'||(k==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themePref=k}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>功能详解 — 地震哨兵 Dianguard</title>
-  <meta name="description" content="地震哨兵的完整功能说明：全屏倒计时告警、四级预警体系、真实大陆预警语音、多源冗余、烈度阈值、模拟演练、历史记录、深色省电与隐私策略。">
-  <link rel="icon" type="image/png" href="assets/ic_launcher.png">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="page-features">
-  <div class="scroll-progress"><i></i></div>
-  <canvas id="wave-canvas"></canvas>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-
-  <nav class="nav" id="site-nav">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/ic_launcher.png" alt="地震哨兵">
-      <span>地震哨兵</span>
-    </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"><i></i><i></i><i></i></button>
-    <div class="nav-links" id="nav-links">
-      <a href="index.html">首页</a>
-      <a href="features.html" class="active">功能</a>
-      <a href="how.html">技术原理</a>
-      <a href="changelog.html">版本更新</a>
-      <a href="disclaimer.html">免责声明</a>
-      <span class="nav-sep"></span><label class="theme-switch"><span aria-hidden="true">◐</span><select id="theme-mode" aria-label="网页主题"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
-      <a class="nav-github" href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener" aria-label="GitHub 仓库">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.1.82-.26.82-.58v-2.2c-3.34.72-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5z"/></svg>
-      </a>
-      <a class="nav-cta" href="index.html#download">下载 APK</a>
-    </div>
-  </nav>
-
-  <header class="page-hero">
-    <div class="container">
-      <span class="kicker"><span class="dot level-blue"></span>功能详解</span>
-      <h1>每一个功能，<br>都是为了<span class="gradient-text">争取那几秒</span></h1>
-      <p class="lead">地震哨兵不追求功能数量，只做一件事：在破坏性震动抵达你脚下之前，尝试用醒目的方式提醒你，并展示估算的剩余时间。以下是它全部能力的完整说明。</p>
-      <div class="page-actions">
-        <a class="btn btn-primary" data-release-download href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">
-          <span class="dl-label">立即下载 APK</span>
-        </a>
-        <a class="btn btn-secondary" href="how.html">看看它的技术原理</a>
-      </div>
-    </div>
-  </header>
-
-  <div class="subnav" id="subnav">
-    <a href="#alerting">告警体验</a>
-    <a href="#levels">四级预警</a>
-    <a href="#voice">预警语音</a>
-    <a href="#sources">多源冗余</a>
-    <a href="#control">个性化</a>
-    <a href="#privacy">隐私与省电</a>
-    <a href="#permissions">权限说明</a>
-    <a href="#compare">与系统预警对比</a>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>功能｜地震哨兵 Dianguard</title><meta name="description" content="从首报到提醒，读懂手里的预警终端。产品示意非实时预警，以官方信息为准。"><meta property="og:title" content="功能｜地震哨兵 Dianguard"><meta property="og:image" content="https://lokeily.github.io/Earthquake-Sentinel/assets/og-cover.png"><link rel="icon" href="assets/ic_launcher.png"><script>document.documentElement.classList.add('js');try{var p=localStorage.getItem('dianguard-theme');p=['auto','dark','light'].includes(p)?p:'auto';document.documentElement.dataset.themePref=p;document.documentElement.dataset.theme=p==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p}catch(e){}</script><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head><body data-page="features"><a class="skip" href="#main-content">跳到主要内容</a><header class="mast"><div class="wrap mast-in"><a class="mark" href="index.html"><img src="assets/ic_launcher.png" width="32" height="32" alt=""><span><strong>地震哨兵</strong><small>Dianguard</small></span></a><button type="button" class="menu-trigger" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">导航 ☰</button><nav id="site-menu" class="site-menu" aria-label="主导航"><a href="index.html">首页</a><a href="features.html" aria-current="page">功能</a><a href="how.html">技术原理</a><a href="changelog.html">版本更新</a><a href="disclaimer.html">免责声明</a><label class="theme-control"><span aria-hidden="true">◐</span><select aria-label="网页主题" id="theme-mode"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label><a class="nav-gh" href="https://github.com/Lokeily/Earthquake-Sentinel">GitHub</a><a class="navdl" href="index.html#download">下载 APK</a></nav></div></header><main class="feature-world" id="main-content">
+<section class="fx-hero wrap">
+  <div class="fx-hero-copy">
+    <span class="eyebrow">PRODUCT / 01</span>
+    <h1>日常无声。<br><em>关键时刻，听得见。</em></h1>
+    <p>一台老手机，一处熟悉的家。让闲置的设备再承担一份责任。地震哨兵把接收、研判和提醒集中在一台持续运行的 Android 终端上。</p>
+    <a class="button" href="#alert-experience">体验告警界面 ↓</a>
+    <a class="quiet" href="how.html">了解背后的技术 ↗</a>
+    <div class="fx-mini-note">辅助预警工具 · 不预测地震 · 实际避险以官方指导为准</div>
   </div>
-
-  <!-- 1. 告警体验 -->
-  <section id="alerting" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>告警体验：让提醒更醒目</h2>
-        <p>普通通知会被免打扰、静音、锁屏挡下。地震预警只有几秒到几十秒，任何一次「没看到」都可能是致命的。</p>
-      </div>
-
-      <div class="fx-row">
-        <div class="fx-copy">
-          <span class="fx-tag">Full-screen Alert</span>
-          <h3>强制全屏倒计时</h3>
-          <p>达到阈值的预警会直接拉起全屏告警页，覆盖在锁屏之上并自动点亮屏幕，不依赖用户去下拉通知栏。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>锁屏之上直接弹出</b>，无需解锁即可看到剩余秒数与避险提示。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>倒计时字号自适应屏幕</b>，按屏高动态计算，小屏不溢出、大屏看得清。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>归零后不留空白</b>，倒计时结束立即切换为「地震波已抵达」，避免误以为程序卡死。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>震中地名始终可见</b>，全程不被其他文案替换，方便你判断这次到底发生在哪。</span></li>
-          </ul>
-        </div>
-        <div class="fx-visual">
-          <div class="phone small">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="alert-card red">
-                <div class="alert-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
-                </div>
-                <div class="alert-level">红色预警 · 示例</div>
-                <div class="alert-mag">6.4 级地震</div><div class="demo-sample">模拟数据 · 非实时预警</div>
-                <div class="alert-eta">
-                  <svg class="eta-ring" viewBox="0 0 100 100" aria-hidden="true">
-                    <circle class="eta-ring-bg" cx="50" cy="50" r="44"></circle>
-                    <circle class="eta-ring-fg" cx="50" cy="50" r="44"></circle>
-                  </svg>
-                  <span class="count">12</span>
-                  <span class="eta-label">秒后横波到达</span>
-                </div>
-                <div class="alert-tip">就近避险 · 保护头部</div>
-              </div>
-              <div class="mock-list compact" style="margin-top:auto">
-                <div class="mock-item">震中距约 86 km · 深度 10 km</div>
-                <div class="mock-item">本地烈度示例 ≥ 7 度</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="fx-row reverse">
-        <div class="fx-copy">
-          <span class="fx-tag">Local Intensity</span>
-          <h3>算的是「你这里有多晃」</h3>
-          <p>很多预警只告诉你震级，但 6.0 级地震在 500 公里外和 20 公里外完全是两回事。地震哨兵用震级、震中距与震源深度估算<strong>你所在位置</strong>的烈度，再决定是否打扰你。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>按 README 描述的六分区短轴衰减模型，结合震中距等估算本地烈度。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>低于阈值的远震<b>只进通知栏和历史记录</b>，不打断你。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>详情行完整给出<b>震中距、预估本地震感、震源深度</b>三项关键数据。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>报序保护与事后警报抑制</b>：较旧报文不会简单当作新的有效首报处理。</span></li>
-          </ul>
-        </div>
-        <div class="fx-visual" style="flex-direction:column"><p class="demo-visual-label">独立模拟参数 · 非实时数据</p>
-          <div class="stat-strip" aria-label="独立模拟参数，非实时数据" style="grid-template-columns:1fr 1fr;max-width:none;width:100%">
-            <div class="stat-cell"><b data-count="86" data-suffix=" km">86 km</b><span>震中距</span></div>
-            <div class="stat-cell"><b data-count="10" data-suffix=" km">10 km</b><span>震源深度</span></div>
-            <div class="stat-cell"><b>4.2 度</b><span>预估本地烈度</span></div>
-            <div class="stat-cell"><b data-count="12" data-suffix=" s">12 s</b><span>可用避险时间</span></div>
-          </div>
-        </div>
-      </div>
+  <div class="fx-hero-art" aria-label="示意：客厅内的常驻预警手机">
+    <div class="fx-orbit"></div><div class="fx-orbit"></div><div class="fx-orbit"></div>
+    <svg viewBox="0 0 630 480" class="fx-topo" aria-hidden="true"><defs><pattern id="fxGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" opacity=".12"/></pattern></defs><rect width="630" height="480" fill="url(#fxGrid)"/><g fill="none" stroke="currentColor" stroke-width="1"><path d="M0 320C100 200 60 130 180 160S250 318 382 272 557 80 630 104"/><path d="M0 362C115 240 75 157 180 196S242 363 393 304 560 120 630 138"/><path d="M0 405C128 290 91 204 180 230S243 403 409 345 576 155 630 171"/><path d="M0 453C138 318 112 239 180 267S245 452 419 388 588 198 630 209"/><path d="M0 488C141 359 135 285 180 310S248 476 426 426 595 247 630 245"/></g></svg>
+    <div class="fx-hero-device"><div class="fx-device-camera"></div>
+      <div class="fx-phone-brand"><img src="assets/ic_launcher.png" alt=""> 地震哨兵 <small>界面示意</small></div>
+      <div class="fx-standby"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="64" stroke="currentColor" opacity=".16" fill="none"/><circle cx="70" cy="70" r="48" stroke="currentColor" opacity=".3" fill="none"/><circle class="fx-radar-run" cx="70" cy="70" r="48" stroke="currentColor" stroke-width="2" stroke-dasharray="72 230" fill="none"/><circle cx="70" cy="70" r="8" fill="currentColor"/><path d="M70 9V23M9 70H23M70 117v14M117 70h14" stroke="currentColor"/></svg><strong>持续监听</strong><small>状态示意 · 非实时</small></div>
+      <div class="fx-phone-row"><span>ICL 官方直连</span><b>独立链路</b></div><div class="fx-phone-row"><span>多路转发</span><b>自动降级</b></div><div class="fx-phone-row"><span>运行自检</span><b>权限检查</b></div>
+      <div class="fx-phone-nav"><i>首页</i><i>历史</i><i>设置</i></div>
     </div>
-  </section>
+    <div class="fx-art-label fx-art-label-a"><span>01 / LISTEN</span><strong>多个数据通道</strong><small>实时数据与历史目录分工</small></div><div class="fx-art-label fx-art-label-b"><span>02 / RESPOND</span><strong>本地分级提醒</strong><small>仅达阈值触发全屏</small></div>
+    <div class="fx-art-caption">概念化产品界面 · 不代表实时监测状态</div>
+  </div>
+</section>
 
-  <!-- 2. 四级预警 -->
-  <section id="levels" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>蓝 · 黄 · 橙 · 红 四级响应</h2>
-        <p>根据项目 README，预警颜色与语音按<strong>本地预估烈度</strong>映射，而不是震中震级。是否触发全屏另受用户阈值、报文时效和系统条件影响。</p>
-      </div>
-      <div class="level-table">
-        <div class="level-row blue">
-          <div class="level-name"><span class="dot level-blue"></span>蓝色</div>
-          <div class="level-mag">I &lt; 3°</div>
-          <div class="level-desc">告知性等级。烈度为估算值，实际震感可能不同。</div>
-        </div>
-        <div class="level-row yellow">
-          <div class="level-name"><span class="dot level-yellow"></span>黄色</div>
-          <div class="level-mag">3°–4°</div>
-          <div class="level-desc">告知性等级。留意官方信息；感到震动时立即采取适当避险措施。</div>
-        </div>
-        <div class="level-row orange">
-          <div class="level-name"><span class="dot level-orange"></span>橙色</div>
-          <div class="level-mag">5°–6°</div>
-          <div class="level-desc">灾害性等级。以官方避险指引为准，做好防护。</div>
-        </div>
-        <div class="level-row red">
-          <div class="level-name"><span class="dot level-red"></span>红色</div>
-          <div class="level-mag">I ≥ 7°</div>
-          <div class="level-desc">灾害性等级。保护头部、就近避险，震动停止后按现场及官方指引行动。</div>
-        </div>
-      </div>
-      <div class="callout">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
-        <div>
-          <b>两套颜色含义不能混用</b>
-          <p>历史列表颜色按震级划分：蓝 &lt; 3.0、黄 3.0–4.9、橙 5.0–5.9、红 ≥ 6.0。倒计时弹窗颜色依据本地预估烈度，是否全屏另由用户阈值与有效报文判断。一次地震在不同地区影响并不相同。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fx-alert-deck fx-bleed" id="alert-experience">
+ <div class="wrap">
+   <div class="fx-kicker"><span class="eyebrow">01 / ALERT</span><span>四级烈度 · 全屏锁屏 · 语音与震动</span></div>
+   <div class="fx-alert-grid">
+     <div class="fx-alert-copy"><h2>让每一个级别，<br>有明确的含义。</h2><p>不是同一个震级就会有同样的危险。在地震哨兵中，告警颜色反映您所在地的预估烈度，而非震源处的震级。真实告警页面无入场动画，达到阈值后直接展示。</p>
+       <div class="fx-level-switch" role="group" aria-label="选择预估烈度演示">
+         <button type="button" data-fx-level="blue" aria-pressed="false"><i></i><span>蓝色<small>&lt;3 度</small></span></button>
+         <button type="button" data-fx-level="yellow" aria-pressed="false"><i></i><span>黄色<small>3—4 度</small></span></button>
+         <button type="button" data-fx-level="orange" aria-pressed="true"><i></i><span>橙色<small>5—6 度</small></span></button>
+         <button type="button" data-fx-level="red" aria-pressed="false"><i></i><span>红色<small>≥7 度</small></span></button>
+       </div>
+       <p class="fx-level-explainer" id="fx-level-description" aria-live="polite">橙色｜预估烈度 5—6 度。属于灾害性预警等级。实际影响取决于当地情况。</p>
+       <div class="fx-range-note"><b>全屏触发阈值可选</b><span>2° · 3° · 4°</span><small>低于用户所设阈值的报文仅通知与记录；演示强制展示不同等级的界面，不会发送通知或调用定位。</small></div>
+     </div>
+     <div class="fx-alert-stage">
+       <div class="fx-warning-phone" id="fx-warning-phone" data-level="orange"><div class="fx-warning-mark">仅供展示 · 非真实预警</div>
+        <div class="fx-warning-heading" id="fx-warning-heading">橙色预警</div>
+        <div class="fx-warning-body"><span>地震波到达倒计时 · 示例</span><div class="fx-warning-time">18<sup>秒</sup></div><div class="fx-warning-stats"><div><b id="fx-warning-intensity">5–6</b><small>预估烈度 / 度</small></div><div><b>6.0</b><small>示例震级 / M</small></div></div><div class="fx-warning-message">请保持冷静，参考官方避险指导</div></div><div class="fx-warning-bottom">示意画面 · 不来自实际地震数据</div>
+       </div>
+       <div class="fx-alert-side"><span>LOCAL INTENSITY</span><strong id="fx-side-level">Ⅴ–Ⅵ</strong><small>当前示意等级</small><div class="fx-alert-meter"><i></i><i></i><i></i><i></i></div></div>
+     </div>
+   </div>
+   <div class="fx-two-meanings"><div><strong>震级 / M</strong><p>地震本身的大小，用于历史列表颜色。红 ≥6、橙 5–5.9、黄 3–4.9、蓝 &lt;3。</p></div><div><strong>烈度 / I</strong><p>地震对各地的影响，用于预警弹窗颜色。同一次地震在不同地方的烈度可以不同。</p></div></div>
+ </div>
+</section>
 
-  <!-- 3. 语音 -->
-  <section id="voice" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>真实大陆预警语音，不是机器读数字</h2>
-        <p>告警音频全部采用真实的大陆地震预警录音，分段拼接播放，走闹钟音频通道，静音与免打扰下依然响。</p>
-      </div>
-      <div class="fx-row">
-        <div class="fx-copy">
-          <span class="fx-tag">Audio Pipeline</span>
-          <h3>三段式播报</h3>
-          <p>从收到预警到震动抵达，音频按三个阶段自动衔接，不需要你做任何操作。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>STREAM_ALARM 通道</b>：与闹钟同级，不受媒体音量与静音影响。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>逐字倒计时音频</b>：10 / 9 / … / 1 为独立音频文件，每秒精确播放一个。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>分级短语</b>：不同等级对应不同的提示语，蓝色偏安抚、红色偏紧急。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>震动同步</b>：语音播报的同时触发震动，睡眠或嘈杂环境下也能感知。</span></li>
-          </ul>
-        </div>
-        <div class="fx-visual">
-          <div class="voice-seq">
-            <div class="vs-item">
-              <span class="vs-idx">1</span>
-              <div class="vs-body"><b>分级短语循环</b><span>「有感地震，请勿惊慌」等分级提示语</span></div>
-              <div class="vs-bars"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="vs-item">
-              <span class="vs-idx">2</span>
-              <div class="vs-body"><b>逐字倒计时</b><span>10 / 9 / 8 … 每秒一个独立音频</span></div>
-              <div class="vs-bars"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="vs-item">
-              <span class="vs-idx">3</span>
-              <div class="vs-body"><b>警报循环</b><span>归零后持续鸣响，直到你点「我已安全」</span></div>
-              <div class="vs-bars"><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fx-voice wrap section" id="voice-experience">
+ <div class="fx-split"><div><span class="eyebrow">02 / SOUND</span><h2 class="title">不止看见。<br>更要听清。</h2><p class="lede">真实预警录音而非 TTS，结合等级播报、倒计时与抵达后的持续提醒。视觉动效演示三段式语音流程，不播放任何声音。</p><p>实际音量、锁屏表现和免打扰状态下的提醒能力，取决于设备系统与权限。需在安装后完成自检，不能假定任何情况下都可强制唤醒。</p></div>
+ <div class="fx-sound-lab panel">
+   <div class="fx-studio-head"><b>三段式语音流程</b><span>静音体验 / DEMO</span></div>
+   <div class="fx-sound-display" id="fx-sound-display" data-phase="0"><div class="fx-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-sound-value" id="fx-sound-value" aria-live="polite">等级提示</div><small id="fx-sound-detail">提示本地预估烈度与告警级别</small></div>
+   <div class="fx-sound-parts" role="group" aria-label="选择语音流程阶段"><button type="button" data-fx-phase="0" aria-pressed="true"><span>01</span>等级播报</button><button type="button" data-fx-phase="1" aria-pressed="false"><span>02</span>10→1 倒计时</button><button type="button" data-fx-phase="2" aria-pressed="false"><span>03</span>抵达提醒</button></div>
+   <div class="fx-voice-controls"><button type="button" class="button" id="fx-voice-play" aria-pressed="false">播放静音演示</button><button type="button" id="fx-voice-reset" class="quiet">重置</button></div>
+   <p class="fx-sound-note">实际 App 的抵达提醒与震动持续至用户确认；本示意不会触发预警声音，也不用于实地演练。</p>
+ </div></div>
+</section>
 
-  <!-- 4. 多源 -->
-  <section id="sources" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>官方直连 + 多层降级：减少单点依赖</h2>
-        <p>预警报文需要经过网络才能到达手机。单一节点一旦限流、维护或断网，你就完全收不到预警——而你根本不会知道。</p>
-      </div>
-      <div class="source-grid">
-        <div class="source-card">
-          <div class="source-name">ICL 官方预警网</div>
-          <div class="source-url">mobile-new.chinaeew.cn · 1s 增量</div>
-          <span class="badge free">官方直连 · 默认启用</span>
-        </div>
-        <div class="source-card">
-          <div class="source-name">CENC 官方目录</div>
-          <div class="source-url">www.ceic.ac.cn · 权威历史</div>
-          <span class="badge free">历史目录 · 免 Key</span>
-        </div>
-        <div class="source-card">
-          <div class="source-name">Wolfx 多路转发</div>
-          <div class="source-url">CENC / 川 / 渝 / 闽 / 台</div>
-          <span class="badge free">免 Key · 故障自动 HTTP 降级</span>
-        </div>
-        <div class="source-card">
-          <div class="source-name">BeeCLD · 2v8</div>
-          <div class="source-url">api.2v8.cn/ws/cea</div>
-          <span class="badge token">可选 · 用户自备令牌</span>
-        </div>
-      </div>
-      <div class="fx-row" style="margin-top:56px">
-        <div class="fx-copy">
-          <span class="fx-tag">Redundancy</span>
-          <h3>先到先发，三层降级</h3>
-          <p>实时数据源并行接收，首个符合条件的有效报文先触发，重复报文归并去重。官方历史目录和备用震后探测不作为实时全屏预警源。转发节点存在共用网关风险。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>并行连接</b>：官方源 1 秒增量轮询 + 多路 WebSocket 推送同时在线，没有切换延迟。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>自动去重</b>：同一次地震从多个源到达时，只弹一次告警。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>三层降级</b>：WS 故障 → 同机构 HTTP 轮询；独立官方源并行；全部失效后备用探测仅记录历史。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>状态可见</b>：主页实时显示官方/转发每条链路的在线情况，不做黑盒。</span></li>
-          </ul>
-          <p style="margin-top:20px"><a class="link-arrow" href="how.html#arch">查看完整数据流架构<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-        </div>
-        <div class="fx-visual">
-          <div class="reliability-graph" style="flex:none;width:100%;max-width:290px;height:270px">
-            <div class="rg-source">ICL 官方</div>
-            <div class="rg-source">CENC 官方</div>
-            <div class="rg-source">Wolfx 转发</div>
-            <div class="rg-hub">地震哨兵</div>
-            <svg class="rg-lines" viewBox="0 0 200 220" preserveAspectRatio="none">
-              <line x1="100" y1="30" x2="100" y2="180"></line>
-              <line x1="44" y1="72" x2="100" y2="180"></line>
-              <line x1="156" y1="72" x2="100" y2="180"></line>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fx-data-section fx-bleed" id="data-sources">
+  <div class="wrap"><div class="fx-data-intro"><span class="eyebrow">03 / SIGNAL</span><h2>第一手信息，<br>不止一条路径。</h2><p>实时预警、权威历史与备用探测是三个不同角色。它们共同服务于信息接收与管理，但并非每条数据都能用于触发告警。</p></div>
+  <div class="fx-signal-map" aria-label="三类数据分工示意，非实时状态">
+    <div class="fx-signal-lane"><span class="fx-lane-badge">01 / 实时预警</span><div class="fx-signal-route"><span><b>ICL</b><small>独立官方直连 · 1 秒增量轮询</small></span><span><b>Wolfx 转发</b><small>CENC、SC、CQ、FJ、CWA 等</small></span><span><b>JMA / P2P</b><small>附加渠道；BeeCLD 可选自备密钥</small></span></div><div class="fx-signal-arrow" aria-hidden="true">→</div><div class="fx-signal-result"><strong>实时研判</strong><small>达本地阈值才触发全屏</small></div></div>
+    <div class="fx-signal-lane"><span class="fx-lane-badge">02 / 历史目录</span><div class="fx-signal-route"><span><b>CENC 官方目录</b><small>历史与回放的最高优先级</small></span></div><div class="fx-signal-arrow" aria-hidden="true">→</div><div class="fx-signal-result"><strong>权威记录</strong><small>用于查阅与回放</small></div></div>
+    <div class="fx-signal-lane"><span class="fx-lane-badge">03 / 备用探测</span><div class="fx-signal-route"><span><b>USGS / Wolfx / EMSC</b><small>主链路全断时启用，30 秒轮询</small></span></div><div class="fx-signal-arrow" aria-hidden="true">→</div><div class="fx-signal-result"><strong>震后记录</strong><small>不会触发全屏预警</small></div></div>
+  </div>
+  <p class="fx-inline-caution">“1 秒”是 ICL 的请求间隔，并非承诺预警端到端延迟。多个 Wolfx 转发源共享网关，并不意味着完全独立。实际可用性会随上游、网络和设备状态而变化。</p>
+  <a class="button" href="how.html">深入了解数据链路 ↗</a></div>
+</section>
 
-  <!-- 5. 个性化 -->
-  <section id="control" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>可以调，也可以演练</h2>
-        <p>预警是个平衡：太灵敏会疲劳，太保守会漏报。这些开关都交给你自己决定。</p>
-      </div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-icon yellow">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><circle cx="15" cy="12" r="3"/></svg>
-          </div>
-          <h3>烈度阈值三档可调</h3>
-          <p>2° / 3° / 4° 三档本地预估烈度阈值，可按应用设置选择。低于阈值仅通知栏提示，从源头避免告警疲劳。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon orange">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/></svg>
-          </div>
-          <h3>真实感模拟演练</h3>
-          <p>以你附近的真实城市为震中、随机方位与 10–30 秒 ETA，拉起与真实预警<strong>完全一致</strong>的全屏页面，用来给家人做演练。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </div>
-          <h3>参考位置可手动刷新</h3>
-          <p>参考位置用于距离和烈度估算；可在设置中检查与刷新。位置权限及实际行为以当前应用为准。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          </div>
-          <h3>地震历史记录</h3>
-          <p>同步中国地震台网速报目录，展示最近数十条地震，含中文地名、震级、深度与发震时刻，按等级色标注。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon green">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          </div>
-          <h3>系统自检</h3>
-          <p>一键检查定位、通知、悬浮窗、电池优化与网络状态，缺哪一项直接跳转到对应的系统设置页。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon cyan">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>
-          </div>
-          <h3>应用内检查更新</h3>
-          <p>直接读取 GitHub 最新 Release，有新版会提示，不需要你手动去仓库翻。本站下载按钮同样实时指向最新版。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="wrap section" id="history-replay">
+  <div class="fx-split fx-history-layout"><div class="fx-history-art" aria-label="示例历史与回放界面">
+      <div class="fx-history-display"><div class="fx-history-title"><span>地震历史</span><small>示例 · 非真实地震记录</small></div><div class="fx-history-event"><b>6.2</b><div>示例事件 A<small>官方目录优先 · 红色为震级</small></div><span>详情 ›</span></div><div class="fx-history-event"><b>5.1</b><div>示例事件 B<small>跨源事件去重</small></div><span>详情 ›</span></div><div class="fx-history-event"><b>3.8</b><div>示例事件 C<small>本地 JSON 历史记录</small></div><span>详情 ›</span></div><div class="fx-history-legend">列表颜色基于震级，而非所在地烈度</div></div>
+      <div class="fx-replay-card"><span>REPLAY / 逐报回放</span><div class="fx-replay-track"><b>首报</b><i></i><b>修正报</b><i></i><b>更新</b></div><strong>在真实时间轴里理解每次修正</strong><small>概念性示意 · 同一事件，不重复触发弹窗</small></div></div>
+   <div><span class="eyebrow">04 / MEMORY</span><h2 class="title">每一次报告，<br>都有来路。</h2><p class="lede">历史列表、官方目录与逐报回放，不只是一个消息流，而是对事件如何持续修正的记录。</p><dl class="fx-details"><dt>历史同步</dt><dd>CENC 官方目录优先；跨源按事件标识进行归并和去重。</dd><dt>报序保护</dt><dd>同源报数只增不减；官方修正报可更新震级、所在地烈度、报数与倒计时。</dd><dt>本地历史</dt><dd>应用采用本地 JSON 与 SharedPreferences，不引入数据库。历史数据卸载后清除。</dd></dl></div></div>
+</section>
 
-  <!-- 6. 隐私省电 -->
-  <section id="privacy" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>隐私与续航</h2>
-        <p>一台常年插着电、放在桌角的旧手机，才是最合适的哨兵。所以它必须足够省电，也必须足够干净。</p>
-      </div>
-      <div class="fx-row">
-        <div class="fx-copy">
-          <span class="fx-tag">Privacy</span>
-          <h3>不收集、不统计、不上报</h3>
-          <p>应用没有任何埋点与统计 SDK。位置坐标只保存在本机，用于计算震中距；逆地理编码只在需要显示中文地名时发生。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>无账号体系</b>，不需要注册、不需要登录。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>无广告、无内购</b>，完全免费且开源，代码可自行审计。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>历史数据在本地保存</b>；获取地名时的逆地理编码可能涉及网络请求。</span></li>
-          </ul>
-        </div>
-        <div class="fx-copy">
-          <span class="fx-tag">Battery</span>
-          <h3>为长期部署设计，不承诺固定耗电</h3>
-          <p>前台服务结合 WebSocket 与增量轮询；WakeLock 周期续期、重启恢复和前台自检用于提升可用性。实际耗电及运行稳定性因设备和系统而异。</p>
-          <ul class="fx-points">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>#000000 纯黑主题</b>，OLED / AMOLED 屏黑色像素直接熄灭。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>前台服务常驻</b>，配合电池优化豁免，仍可能受系统后台限制影响。</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>全局简体中文字体</b>内嵌，不同机型上显示一致，港澳台繁体地名自动转简。</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fx-privacy fx-bleed" id="privacy"><div class="wrap fx-split"><div><span class="eyebrow">05 / PRIVACY</span><h2>离你更近。<br>数据不必走远。</h2><p>所在地信息用于计算震中距与本地预计影响。位置坐标和历史记录保存在本机；将坐标转换为文字地址时可能访问系统逆地理编码服务。</p><p>公开 release 包不内置第三方 API 密钥，不包含 debug 演练源。关键域名实施证书固定，正式包禁止明文网络流量。</p><a class="quiet" href="disclaimer.html">阅读隐私与用户协议 ↗</a></div><div class="fx-privacy-art"><div class="fx-private-core"><svg width="88" height="88" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M44 9 72 21V43C72 62 59 74 44 80 29 74 16 62 16 43V21Z"/><rect x="32" y="40" width="24" height="21" rx="4"/><path d="M36 40v-8a8 8 0 1 1 16 0v8M44 48v6"/></svg><strong>本机处理</strong><small>位置及历史记录</small></div><div class="fx-privacy-orbit"><span>0 广告 SDK</span><span>0 统计与埋点 SDK</span><span>0 崩溃上报服务</span></div></div></div></section>
 
-  <!-- 7. 权限 -->
-  <section id="permissions" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>它向你要哪些权限，为什么</h2>
-        <p>每一项权限都直接对应一个具体功能。缺少标为「必需」的权限，预警将无法正常工作。</p>
-      </div>
-      <div class="perm-grid">
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <b>定位</b><span class="perm-req">必需</span>
-          </div>
-          <p>计算你与震中的距离，据此估算本地烈度与横波到达倒计时。坐标仅保存在本机。</p>
-        </div>
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-            <b>通知</b><span class="perm-req">必需</span>
-          </div>
-          <p>展示常驻的前台服务通知（保证不被系统杀死），以及低于阈值的远震提醒。</p>
-        </div>
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>
-            <b>悬浮窗 / 后台弹出</b><span class="perm-req">必需</span>
-          </div>
-          <p>让全屏告警页能在应用未打开、甚至锁屏状态下强制弹出。这是「不可能被忽略」的前提。</p>
-        </div>
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/></svg>
-            <b>忽略电池优化</b><span class="perm-req">必需</span>
-          </div>
-          <p>阻止系统在息屏后冻结长连接。不豁免的话，你很可能在最需要的时候恰好是断线状态。</p>
-        </div>
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4M16 3v4"/><rect x="5" y="7" width="14" height="14" rx="2"/></svg>
-            <b>震动</b><span class="perm-req opt">建议</span>
-          </div>
-          <p>告警时同步震动。睡眠中或嘈杂环境下，震动往往比声音更容易把人唤醒。</p>
-        </div>
-        <div class="perm-card">
-          <div class="perm-top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
-            <b>网络</b><span class="perm-req">必需</span>
-          </div>
-          <p>维持 WebSocket 长连接接收预警报文，以及拉取历史地震目录与中文地名。</p>
-        </div>
-      </div>
-      <div class="callout">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
-        <div>
-          <b>别忘了厂商白名单</b>
-          <p>小米、华为、OPPO、vivo、荣耀等系统会额外限制后台。请在系统设置中把地震哨兵加入<strong>自启动白名单</strong>并设为<strong>无限制运行</strong>，否则前面所有权限都可能白给。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. 对比 -->
-  <section id="compare" class="fx-block">
-    <div class="container">
-      <div class="fx-head">
-        <h2>和手机自带的地震预警有什么区别</h2>
-        <p>两者不冲突，建议同时开启。系统预警是底线保障，地震哨兵给你更多控制权和更明确的信息。</p>
-      </div>
-      <div class="table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr><th>对比项</th><th>地震哨兵</th><th>系统自带预警</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>数据链路</td><td>ICL 官方直连 + 多路转发（部分共用网关）</td><td>依机型、地区及官方系统而异</td></tr>
-            <tr><td>触发条件</td><td><span class="cmp-yes">按本地估算烈度，阈值可调</span></td><td>由厂商策略决定，通常不可调</td></tr>
-            <tr><td>告警形式</td><td>全屏倒计时 + 真实预警语音 + 震动</td><td>因机型而异，部分仅弹窗提示</td></tr>
-            <tr><td>模拟演练</td><td><span class="cmp-yes">支持，真实城市 + 随机 ETA</span></td><td><span class="cmp-no">通常不支持</span></td></tr>
-            <tr><td>历史记录</td><td><span class="cmp-yes">内置地震速报目录</span></td><td><span class="cmp-no">一般不提供</span></td></tr>
-            <tr><td>覆盖机型</td><td>Android 5.0 及以上；实际兼容性因设备而异</td><td>仅限支持该功能的机型与地区</td></tr>
-            <tr><td>可审计性</td><td><span class="cmp-yes">开源，代码可查</span></td><td><span class="cmp-no">闭源</span></td></tr>
-            <tr><td>费用</td><td><span class="cmp-yes">免费无广告</span></td><td>免费</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="engineering" class="fx-block"><div class="container"><div class="fx-head"><h2>透明的工程设计，不止是界面好看。</h2><p>从安装到后台长期使用，每一个设置都有对应功能。</p></div><div class="engineering-cards"><article><h3>自检与状态</h3><p>SelfCheck 检查定位、通知、后台电池设置及悬浮窗，异常项在首页提示。建议定期核对系统官方预警。</p></article><article><h3>历史回放</h3><p>官方目录优先去重存档，监听期间逐报快照保留。历史补录不等于当时收到预警。</p></article><article><h3>权限与隐私</h3><p>应用无统计、广告及崩溃上报 SDK；位置仅本机存储，逆地理编码例外。可选服务密钥由用户自行填写。</p></article><article><h3>持续维护</h3><p>v1.4.10 为最终大型功能版本，数据源兼容与通道维护仍继续；官方通道优先。</p></article></div><p style="text-align:center;margin-top:25px"><a class="btn btn-secondary" href="how.html#reliability">探索可靠性实验室</a></p></div></section><section class="cta-band">
-    <div class="container">
-      <div class="cta-inner">
-        <h2>把那台闲置的旧手机，派上真正的用场</h2>
-        <p>可访问项目正式发布页下载公开版 APK，以 GitHub Release 的版本与附件为准。</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary btn-large" data-release-download href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">
-            <span class="dl-label">立即下载 APK</span>
-          </a>
-          <a class="btn btn-secondary" href="how.html">先看看技术原理</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/ic_launcher.png" alt="">
-        <div>
-          <strong>地震哨兵 Dianguard</strong>
-          <p>开源 Android 地震预警应用 · 仅供学习与研究使用</p>
-        </div>
-      </div>
-      <div class="footer-links">
-        <a href="index.html">首页</a>
-        <a href="features.html">功能详解</a>
-        <a href="how.html">技术原理</a>
-        <a href="changelog.html">版本更新</a>
-        <a href="disclaimer.html">免责声明</a>
-        <a href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="footer-copy">© 2026 地震哨兵 Dianguard · 多方数据来源及限制详见 README；实际预警以官方渠道为准。</p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<section class="wrap section fx-deploy" id="deployment"><div class="fx-kicker"><span class="eyebrow">06 / SETUP</span><span>Android 5.0+ · v1.4.10 最终功能版本</span></div><h2 class="title">让闲置的手机，<br>成为日常的一部分。</h2><p class="lede">从官方渠道下载，按应用引导完成设置。以下清单仅帮助您了解常驻预警的必要条件，不会验证本机权限或真实连接状态。</p>
+  <div class="fx-deploy-grid"><div class="fx-deploy-steps"><ol>
+   <li><span>01</span><div><strong>选好合适的设备</strong><p>可使用 Android 5.0 及以上的闲置手机。若新设备已支持官方小区广播，应优先使用系统官方预警。</p></div></li>
+   <li><span>02</span><div><strong>允许必要权限</strong><p>网络、通知、悬浮窗、位置，以及后台常驻相关权限。权限不足会限制相应提醒能力。</p></div></li>
+   <li><span>03</span><div><strong>打开监听并检查状态</strong><p>尽可能保持供电和联网，在主页查看自检及数据源状态。不要仅依赖第三方 App。</p></div></li>
+   <li><span>04</span><div><strong>定期确认可用性</strong><p>操作系统、网络和上游接口均可能变化。应用不再进行大功能迭代，但仍会维护数据源与兼容性。</p></div></li>
+  </ol><a class="button" href="index.html#download">前往下载安装</a></div>
+  <div class="fx-permissions panel"><span class="eyebrow">WHY THESE PERMISSIONS?</span><h3>每项权限，都有明确用途。</h3>
+   <details open><summary>联网与网络状态</summary><p>订阅数据源、检查连接与处理故障。</p></details>
+   <details><summary>定位</summary><p>计算震中距及本地预计影响，坐标仅在本机保存；逆地理编码除外。</p></details>
+   <details><summary>通知、悬浮窗、震动</summary><p>按阈值呈现提示和锁屏告警。具体表现受 Android 系统、权限及机型限制。</p></details>
+   <details><summary>前台服务、唤醒锁、电池优化</summary><p>监听保持、周期续期、服务自检与引导避免被系统杀死。</p></details>
+   <details><summary>开机完成广播</summary><p>设备重启后恢复监听设置。需视系统是否允许执行。</p></details>
+   <details><summary>安装应用权限</summary><p>应用内更新时，调起系统 APK 安装器。</p></details>
+  </div></div>
+</section>
+<section class="fx-closer wrap"><span class="eyebrow">DESIGNED FOR EVERYDAY</span><h2>技术，为每一个普通的日常。</h2><p>地震预警存在盲区、延迟、误报或漏报。请始终以官方发布的预警信息与指导为准。</p><a class="button" href="how.html">探索技术原理 →</a></section>
+</main><footer class="site-foot"><div class="wrap"><div class="foot-top"><a class="mark" href="index.html"><img src="assets/ic_launcher.png" width="32" height="32" alt=""><span><strong>地震哨兵</strong><small>Dianguard</small></span></a><nav aria-label="页脚导航"><a href="index.html">首页</a><a href="features.html" aria-current="page">功能</a><a href="how.html">技术原理</a><a href="changelog.html">版本更新</a><a href="disclaimer.html">免责声明</a></nav></div><div class="foot-bottom"><span>开源 Android 辅助预警应用 · 生命安全请以官方渠道为准</span><span><a href="https://github.com/Lokeily/Earthquake-Sentinel">项目源码</a> · <a href="mailto:lokeijmfk@163.com">反馈问题</a></span></div></div></footer></body></html>
