@@ -61,16 +61,16 @@
     <div class="container">
       <div class="fx-head">
         <span class="fx-eyebrow">01 — 地震波</span>
-        <h2>先到的是 P 波，会破坏的是 S 波</h2>
+        <h2>P 波通常先到，S 波往往带来更强震动</h2>
       </div>
 
       <div class="hp-dual">
         <div class="hp-copy">
-          <p>地震发生的瞬间，会同时放出两类波：跑得<strong>快</strong>的 P 波（纵波）几乎无害，跑得<strong>慢</strong>的 S 波（横波）才是让建筑摇晃、致人伤亡的元凶。预警，就是利用两者到达你这里的<strong>时间差</strong>。</p>
+          <p>地震发生的瞬间，会同时放出两类波：通常传播较<strong>快</strong>的 P 波（纵波）先到，S 波（横波）通常较慢且可能造成更强震动；实际破坏也受到其他地震波和场地条件影响。预警，就是利用两者到达你这里的<strong>时间差</strong>。</p>
           <div class="stat-strip">
-            <div class="stat-cell"><b data-count="6" data-suffix=" km/s">0 km/s</b><span>P 波传播速度</span></div>
-            <div class="stat-cell"><b data-count="3.5" data-decimal="1" data-suffix=" km/s">0 km/s</b><span>S 波传播速度</span></div>
-            <div class="stat-cell"><b data-count="12" data-suffix=" s">0 s</b><span>近震可争取时间</span></div>
+            <div class="stat-cell"><b data-count="6" data-suffix=" km/s">6 km/s</b><span>P 波速度（示意）</span></div>
+            <div class="stat-cell"><b data-count="3.5" data-decimal="1" data-suffix=" km/s">3.5 km/s</b><span>S 波速度（示意）</span></div>
+            <div class="stat-cell"><b>不固定</b><span>预警时间取决于距离与延迟</span></div>
           </div>
         </div>
 
@@ -86,13 +86,13 @@
               <span>你</span>
             </div>
             <div class="wd-hud">
-              <span class="wd-dist">震中距 ≈ 480 km</span>
+              <span class="wd-dist">示意距离 ≈ 480 km · 非实时</span>
               <span class="wd-time">T+<b>0.0</b>s</span>
             </div>
-            <div class="wd-arrive">⚠ S 波已抵达 · 立即避险</div>
+            <div class="wd-arrive">示意：S 波抵达</div>
             <div class="wd-legend">
-              <span class="p"><i></i>P 波（纵波 · 先到 · 无害）</span>
-              <span class="s"><i></i>S 波（横波 · 后到 · 破坏）</span>
+              <span class="p"><i></i>P 波（纵波 · 通常先到）</span>
+              <span class="s"><i></i>S 波（横波 · 通常后到）</span>
             </div>
           </div>
         </div>
@@ -106,7 +106,7 @@
       <div class="fx-head">
         <span class="fx-eyebrow">02 — 链路</span>
         <h2>从地动山摇到手机响铃</h2>
-        <p>从震源破裂到预警送达手机，链路上的每一步都以「秒」计。下面这条时间轴，是真实预警会被压缩到的窗口——滚动时进度会跟着你走。</p>
+        <p>从震源破裂到预警送达手机，链路上的每一步都以「秒」计。下面是原理示意时间轴，滚动时进度随页面变化，不表示真实预警时效。</p>
       </div>
       <div class="timeline reveal">
         <div class="tl-track"><span class="tl-fill"></span>
@@ -130,12 +130,12 @@
           <div class="tl-step">
             <div class="tl-time">T + 数秒</div>
             <b>预警发出</b>
-            <p>国家级预警系统生成报文，经多路公共转发节点推送。</p>
+            <p>预警发布机构生成报文，应用通过官方直连或转发渠道接收。</p>
           </div>
           <div class="tl-step">
             <div class="tl-time">T + 数秒~数十秒</div>
             <b>S 波抵达你</b>
-            <p>手机收到报文并倒计时，在 S 波到达前提醒你避险。</p>
+            <p>如果报文及时送达，手机可展示估算倒计时；不足以保证一定提前提醒。</p>
           </div>
         </div>
       </div>
@@ -155,14 +155,14 @@
           <p>同样是 6 级地震，500 公里外和 20 公里外完全是两回事。地震哨兵用震级、震中距与深度，估算你所在地的烈度，再决定要不要打扰你。</p>
           <div class="formula-card reveal">
             <div class="formula">
-              I ≈ 2.941 + 1.363·<em>M</em> − 1.494·ln(<em>R</em> + 7)
+              I ≈ 2.941 + 1.363·<em>M</em> − 1.494·lg(<em>R</em> + 7) + 0.5×0.67
             </div>
             <div class="formula-legend">
               <span><b>M</b>震级</span>
               <span><b>R</b>你到震中的距离 (km)</span>
               <span><b>I</b>你所在地的烈度</span>
             </div>
-            <p class="formula-note">基于汪素云等（2000）中国地区烈度衰减关系。应用用你授权的大致位置得到 R，反推出本地烈度 I，再与你设定的阈值比较。</p>
+            <p class="formula-note">此处为 README 所列川滇西南单分区示意（lg 为以 10 为底的对数），含该分区的安全边际。应用另有分区、边界及深源修正，本图不代表实时计算或个人安全判断。</p>
           </div>
           <div class="callout reveal">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
@@ -176,9 +176,9 @@
         <div class="hp-visual">
           <div class="intensity-vis reveal" id="intensity-vis">
             <div class="iv-readout">
-              <span class="iv-label">你所在地烈度</span>
+              <span class="iv-label">模拟预估烈度</span>
               <b class="iv-value">—</b>
-              <span class="iv-sub">震级 M 6.5 · 距离 R 变化中</span>
+              <span class="iv-sub">示意 · 震级 M 6.5 · 距离 R 变化中</span>
             </div>
             <svg class="iv-svg" viewBox="0 0 360 240" aria-hidden="true">
               <defs>
@@ -196,7 +196,7 @@
               <line class="iv-vline" x1="0" y1="0" x2="0" y2="240" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="3 4"/>
               <circle class="iv-marker" r="6.5" fill="#fff" stroke="#0A84FF" stroke-width="3"/>
             </svg>
-            <div class="iv-axis">横轴：你到震中的距离 R (km) →　纵轴：你感受到的烈度 I</div>
+            <div class="iv-axis">横轴：假设震中距 R (km)　纵轴：单分区示意烈度 I</div>
           </div>
         </div>
       </div>
@@ -214,8 +214,8 @@
       <div class="arch reveal">
         <div class="arch-row">
           <div class="arch-node"><b>ICL 官方预警网</b><span>1s 增量 · 官方直连</span></div>
-          <div class="arch-node"><b>Wolfx 四路转发</b><span>CENC / 川 / 渝 / 台</span></div>
-          <div class="arch-node"><b>CENC 官方目录</b><span>www.ceic.ac.cn</span></div>
+          <div class="arch-node"><b>Wolfx 多路转发</b><span>CENC / 川 / 渝 / 闽 / 台</span></div>
+          <div class="arch-node"><b>其他实时源</b><span>JMA / P2P 等后台源</span></div>
           <div class="arch-node"><b>BeeCLD · 2v8</b><span>可选 · 用户令牌</span></div>
         </div>
         <div class="arch-flow">
@@ -229,7 +229,7 @@
         <div class="arch-row">
           <div class="arch-node hub"><b>地震哨兵</b><span>先到先发 · 自动去重 · 三层降级</span></div>
         </div>
-        <p class="arch-caption">多条链路同时在线，谁先送达就用谁的；同一次地震从多个源到达时，只弹一次告警。WS 故障自动降级 HTTP，全断仍有备用探测源。</p>
+        <p class="arch-caption">动画仅为链路示意，非实时数据。实时源首个符合条件的报文触发；多源报文归并、报序保护与去重。WS 故障尝试同机构 HTTP；CENC 官方目录与备用震后探测只用于历史记录。</p>
       </div>
     </div>
   </section>
@@ -290,7 +290,7 @@
         <div class="flow-arrow-v"></div>
         <div class="flow-node decide"><b>估算本地烈度 I</b><span>用震级 M、震中距 R、深度 D，结合你的位置反推</span></div>
         <div class="flow-arrow-v"></div>
-        <div class="flow-node decide"><b>I ≥ 阈值 且 已过冷静期？</b><span>阈值默认 2°（推荐），可设为 3° / 4°；启动后 15 秒冷静期防误报</span></div>
+        <div class="flow-node decide"><b>有效首报达本地烈度阈值？</b><span>阈值可设 2° / 3° / 4°；另有报文时效与去重判断</span></div>
         <div class="flow-arrow-v"></div>
         <div class="flow-split">
           <div class="flow-node alert"><b>是 → 全屏倒计时</b><span>锁屏之上、自动亮屏、真实语音 + 震动同步</span></div>
@@ -304,7 +304,7 @@
     <div class="container">
       <div class="cta-inner">
         <h2>原理看懂了，不如让一台旧手机真正跑起来</h2>
-        <p>下载按钮实时指向 GitHub 上的最新 Release，你拿到的永远是最新版本。</p>
+        <p>请前往 GitHub Release 下载公开版 APK；实际预警以官方渠道为准。</p>
         <div class="cta-actions">
           <a class="btn btn-primary btn-large" data-release-download href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">
             <span class="dl-label">立即下载 APK</span>

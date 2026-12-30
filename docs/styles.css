@@ -2196,3 +2196,68 @@ footer { border-top:1px solid #89dce32a; }
 @media (prefers-reduced-motion:reduce) {
  .dawn-home .dawn-stage .phone { animation:none; }
 }
+
+
+/* Living Signal / product story: light moves only as a decorative layer. */
+.dawn-home .dawn-hero { position:relative; }
+.dawn-home .dawn-hero::before { content:""; position:absolute; z-index:0; inset:0; pointer-events:none; background:radial-gradient(ellipse at 24% 25%,#aaf6d64d,transparent 49%),radial-gradient(ellipse at 80% 88%,#9bc8ff75,transparent 55%); opacity:.8; animation:dawn-breathe 5s ease-in-out 2 alternate both; }
+@keyframes dawn-breathe { from {transform:translate3d(-2%,0,0) scale(1)} to {transform:translate3d(2%,-2%,0) scale(1.08);opacity:.55} }
+.dawn-home .dawn-stage::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(117deg,transparent 28%,#81ead70b 48%,#a5e7ff25 50%,transparent 72%); transform:translateX(-110%); pointer-events:none; animation:stage-glint 2.8s .3s var(--ease) 1 both; }
+@keyframes stage-glint { to {transform:translateX(110%)} }
+.dawn-home .stage-head,.dawn-home .stage-footer { text-transform:none; }
+.source-detail-wrap { margin-top:28px; }
+.source-context { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px 24px; padding:0 4px 16px; }
+.source-context .section-eyebrow { margin:0; }
+.source-context p { color:var(--text-muted); margin:0; font-size:14px; flex:1 1 260px; }
+.source-journey { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; position:relative; isolation:isolate; }
+.journey-rail { position:absolute; z-index:-1; top:34px; left:7%; right:7%; height:2px; background:linear-gradient(90deg,#5fdcc7,#4aa6f2,#9d99f5); opacity:.65; overflow:hidden; }
+.journey-rail i { position:absolute; width:25%; height:100%; background:linear-gradient(90deg,transparent,#fff,transparent); animation:journey-flow 3.2s linear 3 both; }
+.journey-rail i:nth-child(2) { animation-delay:1s; }
+.journey-rail i:nth-child(3) { animation-delay:2s; }
+@keyframes journey-flow { from{left:-30%} to{left:110%} }
+.journey-card { border-radius:20px; border:1px solid #7eced73b; background:linear-gradient(145deg,#163b4b,#0d202e); overflow:hidden; box-shadow:0 9px 32px #0003; align-self:start; }
+.journey-card[open] { border-color:#75dacf9c; }
+.journey-card summary { list-style:none; display:grid; grid-template-columns:38px minmax(0,1fr) 18px; align-items:center; gap:10px; cursor:pointer; padding:17px; color:#e9faff; }
+.journey-card summary::-webkit-details-marker { display:none; }
+.journey-card summary::after { content:"+"; color:#90efd5; font-size:23px; line-height:1; justify-self:end; }
+.journey-card[open] summary::after { content:"−"; }
+.journey-card summary b,.journey-card summary small { display:block; }
+.journey-card summary small { font-size:11px; color:#b2d0da; margin-top:4px; }
+.journey-n { border:1px solid #96e8df58; color:#aaf6df; border-radius:50%; width:36px; height:36px; display:grid; place-items:center; background:#113847; font:700 12px ui-monospace,monospace; }
+.journey-card p { font-size:13.5px; line-height:1.75; color:#d1e7ef; padding:0 20px 18px; margin:0; }
+.journey-card[open] p { animation:story-enter .35s var(--ease) 1 both; }
+@keyframes story-enter { from{opacity:.5;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+.section.everyday { background:radial-gradient(ellipse at 0 0,#19594d35,transparent 50%),linear-gradient(155deg,#0a2030,#112b3a 65%,#122438); border-block:1px solid #9cebdd22; }
+.everyday-intro { display:flex; justify-content:space-between; align-items:end; gap:22px; margin:0 0 24px; }
+.everyday-intro .section-title { margin-bottom:12px; }
+.everyday-intro p { max-width:650px; color:#c3dbe3; margin:0; }
+.everyday-intro .btn { flex:none; }
+.everyday-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; }
+.everyday-card { border:1px solid #96e7d035; padding:26px; border-radius:25px; background:linear-gradient(145deg,#1a3c48,#102632); box-shadow:0 12px 35px #0002; min-width:0; grid-column:span 4; }
+.everyday-card h3 { font-size:clamp(20px,2vw,25px); line-height:1.25; margin:9px 0 13px; color:#f3feff; }
+.everyday-card p,.everyday-card li { color:#d0e4ed; font-size:14px; line-height:1.75; }
+.story-index { color:#95eed2; font:700 11px/1.5 ui-monospace,monospace; letter-spacing:.13em; }
+.everyday-art { height:120px; margin:-8px -6px 12px; background:radial-gradient(ellipse at center,#87eee22a,transparent 70%); }
+.everyday-art svg { display:block; width:100%; height:100%; animation:guardian-appear .7s var(--ease) 1 both; }
+@keyframes guardian-appear { from {opacity:.6;transform:translateY(6px)} to{opacity:1;transform:none} }
+.everyday-check { background:linear-gradient(145deg,#e8f9f2,#d4e9f6); color:#144052; border-color:#a3dccb; }
+.everyday-check .story-index { color:#12664f; }
+.everyday-check h3 { color:#143a46; }
+.everyday-check p,.everyday-check label { color:#345363; }
+.setup-list { border:0; padding:0; margin:14px 0; min-width:0; }
+.setup-list legend { font-size:12px; font-weight:800; color:#1a625a; padding:0 0 5px; }
+.setup-list label { display:flex; align-items:flex-start; gap:9px; font-size:13px; padding:9px 0; border-bottom:1px solid #89b7be69; cursor:pointer; }
+.setup-list input { width:17px; height:17px; margin:1px 0 0; flex:none; accent-color:#116d66; }
+.setup-list input:focus-visible { outline:3px solid #0758a2; outline-offset:3px; }
+.setup-note { font-size:12px!important; margin-bottom:0; }
+.everyday-private ul { padding-left:1.1em; }
+.everyday-private a { color:#b1f7e5; font-size:13px; text-decoration:underline; }
+.everyday-caution { font-size:13px; color:#c4d8e0; margin:22px 0 0; padding:14px 18px; border-left:3px solid #95c9eb; background:#172b40a8; border-radius:0 12px 12px 0; }
+.page-features .page-hero,.page-how .page-hero { position:relative; overflow:hidden; background:radial-gradient(ellipse at 15% 0,#277e7e52,transparent 60%),radial-gradient(ellipse at 85% 80%,#315d9e38,transparent 60%); }
+.page-features .page-hero::before,.page-how .page-hero::before { content:""; position:absolute; pointer-events:none; width:min(70vw,700px); aspect-ratio:1; border:1px solid #98f1d930; border-radius:50%; right:-10%; top:-70%; box-shadow:0 0 0 35px #91dbd70a,0 0 0 75px #91dbd707,0 0 0 125px #91dbd705; transform:rotate(-20deg); }
+@media (hover:hover) and (pointer:fine) { .everyday-card { transition:box-shadow .25s,border-color .25s,transform .25s; } .everyday-card:hover { transform:translateY(-3px); border-color:#93e3d58f; box-shadow:0 16px 40px #1a95732b; } .journey-card summary:hover { background:#99f6da0e; } }
+@media (max-width:980px) { .everyday-card {grid-column:span 6} .everyday-private {grid-column:1/-1} .source-journey {grid-template-columns:1fr} .journey-rail{display:none} .journey-card{width:100%} }
+@media (max-width:640px) { .everyday-intro{align-items:start;flex-direction:column;gap:14px} .everyday-grid{grid-template-columns:1fr;gap:12px} .everyday-card{grid-column:1;padding:20px} .journey-card summary{padding:14px;grid-template-columns:32px minmax(0,1fr) 16px} .journey-n{width:31px;height:31px} .source-context{gap:4px} .source-context p{flex:auto} }
+@media (prefers-reduced-motion:reduce) { .dawn-home .dawn-hero::before,.dawn-home .dawn-stage::before,.journey-rail i,.journey-card p,.everyday-art svg{animation:none;transform:none} .dawn-home .dawn-stage::before,.journey-rail i{display:none} .everyday-card:hover{transform:none} }
+
+.demo-visual-label{font-size:12px;color:var(--text-muted);margin:0 0 9px;font-weight:650}

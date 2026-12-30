@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>地震哨兵 Dianguard — 私人地震预警哨兵</title>
-  <meta name="description" content="地震哨兵是一款面向中国大陆用户的 Android 地震预警应用，在破坏性 S 波到达前以全屏倒计时 + 真实大陆预警语音告警。多源去单点，可通过 GitHub 获取最新版。">
+  <title>地震哨兵 Dianguard — 给生活，多一份守护</title>
+  <meta name="description" content="地震哨兵是一款面向中国大陆用户的 Android 地震预警应用，在破坏性 S 波到达前以全屏倒计时 + 真实大陆预警语音辅助提示。多路数据源降低单点依赖，可通过 GitHub 获取最新版。">
   <link rel="icon" type="image/png" href="assets/ic_launcher.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -84,7 +84,7 @@
           <div class="home-preview">
             <div class="status-row">
               <span class="status-label">示意数据源</span>
-              <span class="status-value">Wolfx · BeeCLD · FAN</span>
+              <span class="status-value">ICL · Wolfx · BeeCLD（可选）</span>
             </div>
             <div class="source-dots">
               <span class="dot level-blue"></span>
@@ -116,11 +116,11 @@
         <div class="source-card">
           <div class="source-name">CENC 官方目录</div>
           <div class="source-url">www.ceic.ac.cn · 权威历史</div>
-          <span class="badge free">官方 · 免 Key</span>
+          <span class="badge free">仅用于历史与回放</span>
         </div>
         <div class="source-card">
-          <div class="source-name">Wolfx 四路转发</div>
-          <div class="source-url">CENC / 川 / 渝 / 台 · WS 推送</div>
+          <div class="source-name">Wolfx 多路转发</div>
+          <div class="source-url">CENC / 川 / 渝 / 闽 / 台 · WS 转发</div>
           <span class="badge free">故障自动 HTTP 降级</span>
         </div>
         <div class="source-card">
@@ -130,6 +130,13 @@
         </div>
       </div>
     </div>
+      <div class="container source-detail-wrap">    <div class="source-context"><span class="section-eyebrow">数据链路说明 · 非实时状态</span><p>官方直连、转发、历史目录各有职责。多路接入不是所有来源完全独立，也不能保证每次预警都送达。</p></div>
+      <div class="source-journey">
+        <div class="journey-rail" aria-hidden="true"><i></i><i></i><i></i></div>
+        <details class="journey-card" open><summary><span class="journey-n">01</span><span><b>预警主链路</b><small>官方直连与多路转发并行</small></span></summary><p>ICL 官方源采用 1 秒增量轮询；CENC、川、渝、闽、台等实时转发及部分境外源补充覆盖。Wolfx 多路共用网关，不属于完全独立的连接。可选 BeeCLD 需用户自行申请密钥。</p></details>
+        <details class="journey-card"><summary><span class="journey-n">02</span><span><b>断线与降级</b><small>从 WebSocket 切换至 HTTP</small></span></summary><p>转发链路多次失败后，按机构启用 HTTP 降级轮询，并尝试恢复连接。独立 ICL 通道并行运行，但也可能中断。应用内可查看链路状态。</p></details>
+        <details class="journey-card"><summary><span class="journey-n">03</span><span><b>历史与备用探测</b><small>记录不等同于实时预警</small></span></summary><p>中国地震台网官方目录用于历史与回放；主链路全部失效时，USGS、Wolfx HTTP、EMSC 等备用探测用于震后记录及状态展示，不触发全屏预警。</p></details>
+      </div></div>
   </section>
 
   <section id="how" class="section how">
@@ -144,7 +151,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a7 7 0 0 0 0 9M16.5 7.5a7 7 0 0 1 0 9M4.5 4.5a11 11 0 0 0 0 15M19.5 4.5a11 11 0 0 1 0 15"/></svg>
           </div>
           <h3>秒级监测</h3>
-          <p>通过 WebSocket 直连多个相互独立的国家级预警源，震后数秒内收到原始报文，不经过人工转发。</p>
+          <p>通过 ICL 官方增量轮询与多路 WebSocket 转发并行接收报文。实际时效取决于台网、网络与设备。</p>
         </div>
         <div class="how-arrow">→</div>
         <div class="how-step">
@@ -153,7 +160,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           </div>
           <h3>本地估算烈度</h3>
-          <p>用汪素云等（2000）短轴衰减模型，结合你授权的大致位置，估算所在地烈度，而非只看震中震级。</p>
+          <p>按 README 所述六分区衰减模型，结合参考位置估算本地烈度，非震中震级。估算存在误差。</p>
         </div>
         <div class="how-arrow">→</div>
         <div class="how-step">
@@ -162,7 +169,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
           </div>
           <h3>全屏告警</h3>
-          <p>达到你设定的阈值即强制全屏倒计时，锁屏之上、亮屏、横竖屏自适应，并播放真实大陆预警语音。</p>
+          <p>在有效预警达到所设烈度阈值、权限与系统条件允许时，显示全屏倒计时并播放预警录音。</p>
         </div>
       </div>
       <div style="text-align:center;margin-top:38px">
@@ -195,14 +202,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.2 7.2 15.8 11M8.2 16.8 15.8 13"/></svg>
           </div>
           <h3>官方源直连 + 三层降级</h3>
-          <p>ICL 官方预警网 1 秒增量轮询 + CENC 官方目录权威数据；Wolfx 四路转发故障时自动启用同机构 HTTP 降级，官方源始终在线。</p>
+          <p>ICL 官方预警网 1 秒增量轮询 + CENC 官方目录权威数据；Wolfx 转发故障时可自动启用同机构 HTTP 降级；独立官方链路并行，仍可能失效。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon yellow">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><circle cx="15" cy="12" r="3"/></svg>
           </div>
           <h3>烈度阈值可调</h3>
-          <p>2°/3°/4° 三档阈值，低于阈值仅通知栏提示，避免告警疲劳。3° 为推荐默认值。</p>
+          <p>2°/3°/4° 三档阈值；低于阈值主要记录及通知。请根据应用设置和实际需求选择。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon orange">
@@ -237,11 +244,11 @@
       <div class="reliability-text">
         <h2 class="section-title left">为什么是「官方源 + 多路」而不是「单一转发」</h2>
         <p>预警的价值在于快与可靠。第三方转发节点可能因网络、限流或维护而短暂不可用——把它当作唯一链路，意味着它挂掉的那一刻你就失去了预警。</p>
-        <p>地震哨兵的设计是<strong>官方直连优先 + 多层降级</strong>：ICL 官方预警网独立域名 1 秒增量轮询；Wolfx 四路转发故障时自动启用同机构 HTTP 通道；全部失效仍有备用探测源兜底。</p>
+        <p>地震哨兵的设计是<strong>官方直连优先 + 多层降级</strong>：ICL 官方预警网独立域名 1 秒增量轮询；Wolfx 转发故障时自动尝试同机构 HTTP 通道；主链路全断时，备用探测仅用于震后记录，不替代实时预警。</p>
         <ul class="reliability-list">
           <li><span class="dot level-green"></span>ICL 官方直连，独立于任何转发节点</li>
-          <li><span class="dot level-green"></span>WS 推送 + 同机构 HTTP 降级 + 备用探测，三层递进</li>
-          <li><span class="dot level-green"></span>蓝 / 黄 / 橙 / 红 四级，按本地预估烈度（中国地震局官方标准）</li>
+          <li><span class="dot level-green"></span>WS 推送与同机构 HTTP 降级；备用探测仅记录</li>
+          <li><span class="dot level-green"></span>蓝 / 黄 / 橙 / 红 四级，按本地预估烈度（项目映射）</li>
         </ul>
       </div>
       <div class="reliability-graph" aria-hidden="true">
@@ -276,6 +283,18 @@
     </div>
   </section>
 
+    <section id="everyday" class="section everyday">
+    <div class="container">
+      <div class="everyday-intro"><div><span class="section-eyebrow">04 / EVERYDAY GUARDIAN</span><h2 class="section-title left">旧手机，新使命。</h2><p>不是多买一台设备，而是善用已经拥有的设备。让家中的闲置 Android 手机成为补充性的预警终端。</p></div><a class="btn btn-secondary" href="features.html#permissions">了解所需权限 ↗</a></div>
+      <div class="everyday-grid">
+        <article class="everyday-card everyday-setup"><div class="everyday-art" aria-hidden="true"><svg viewBox="0 0 240 110" fill="none"><path d="M23 89h194" stroke="#7394a4" stroke-width="1"/><rect x="95" y="7" width="58" height="82" rx="10" fill="#112b40" stroke="#83efd2" stroke-width="2"/><rect x="101" y="15" width="46" height="61" rx="6" fill="#224e5b"/><path d="M109 44h8l4-10 7 22 4-12h8" stroke="#9af2d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M124 89v10H61V75" stroke="#9bd9e4" stroke-width="2" stroke-linecap="round"/><rect x="52" y="56" width="18" height="20" rx="4" stroke="#9bd9e4" stroke-width="2"/></svg></div><span class="story-index">01 / 常驻设备</span><h3>把旧手机放在家中</h3><p>使用状态良好的手机、电源和网络。开启系统官方预警及本应用必要权限，定期检查设备、电池与网络。</p></article>
+        <article class="everyday-card everyday-check"><span class="story-index">02 / 安装检查</span><h3>让设置变得一目了然</h3><p>这是一份手动核对清单，不会读取设备状态，也不会证明预警已可用。</p><fieldset class="setup-list"><legend>逐项核对</legend><label><input type="checkbox"> 系统官方预警已开启（如支持）</label><label><input type="checkbox"> APK 来自项目正式发布页</label><label><input type="checkbox"> 定位、通知、悬浮窗和后台权限已检查</label><label><input type="checkbox"> 应用内自检与模拟演练已完成</label></fieldset><p class="setup-note">演练成功也不代表真实预警一定能收到。</p></article>
+        <article class="everyday-card everyday-private"><span class="story-index">03 / 隐私与可靠性</span><h3>少一点打扰，多一点透明。</h3><ul><li>无账号、无广告、无统计 SDK</li><li>历史记录本地保存；位置用于估算烈度，逆地理编码除外</li><li>前台服务、断线重连和运行自检帮助维持监听</li></ul><a href="https://github.com/Lokeily/Earthquake-Sentinel#7-隐私与权限">阅读 README 隐私与权限 ↗</a></article>
+      </div>
+      <p class="everyday-caution">项目自 v1.4.10 起不再做大型功能迭代，仍计划维护兼容性与数据通道。官方手机预警优先；本应用不能替代官方渠道，可能出现延迟、误报或漏报。</p>
+    </div>
+  </section>
+
   <section id="screens" class="section screens" aria-label="应用界面示意（非实时数据）">
     <div class="container">
       <span class="section-eyebrow">UI PREVIEW · 界面示意 / 非实时数据</span>
@@ -284,10 +303,10 @@
         <div class="phone small">
           <div class="phone-notch"></div>
           <div class="phone-screen dark">
-            <div class="screen-header">主页</div>
+            <div class="screen-header">主页 · 示例</div>
             <div class="status-card">
               <div class="status-title">监听中</div>
-              <div class="status-desc">3 路数据源在线</div>
+              <div class="status-desc">模拟：3 路数据源在线</div>
             </div>
             <div class="mock-list">
               <div class="mock-item"><span class="dot level-green"></span>网络正常</div>
@@ -299,26 +318,26 @@
         <div class="phone small">
           <div class="phone-notch"></div>
           <div class="phone-screen dark">
-            <div class="screen-header">历史</div>
+            <div class="screen-header">历史 · 示例</div>
             <div class="history-item level-orange">
               <div class="history-mag">5.2</div>
               <div class="history-info">
                 <div>云南大理</div>
-                <div class="history-meta">10 km · 2 小时前</div>
+                <div class="history-meta">10 km · 示意时间</div>
               </div>
             </div>
             <div class="history-item level-blue">
               <div class="history-mag">3.8</div>
               <div class="history-info">
                 <div>四川宜宾</div>
-                <div class="history-meta">12 km · 5 小时前</div>
+                <div class="history-meta">12 km · 示意时间</div>
               </div>
             </div>
             <div class="history-item level-yellow">
               <div class="history-mag">4.6</div>
               <div class="history-info">
                 <div>新疆喀什</div>
-                <div class="history-meta">8 km · 昨天</div>
+                <div class="history-meta">8 km · 示意时间</div>
               </div>
             </div>
           </div>
@@ -326,7 +345,7 @@
         <div class="phone small">
           <div class="phone-notch"></div>
           <div class="phone-screen dark">
-            <div class="screen-header">设置</div>
+            <div class="screen-header">设置 · 示例</div>
             <div class="mock-list compact">
               <div class="mock-item">参考位置</div>
               <div class="mock-item">烈度阈值：3°</div>
@@ -375,7 +394,7 @@
         </details>
         <details class="faq-item">
           <summary>会很耗电吗？</summary>
-          <p>核心是一个常驻的轻量 WebSocket 连接，流量与耗电都很低。配合深色模式与厂商自启动/电池优化豁免，可 24 小时后台监听。</p>
+          <p>应用使用长连接与轮询，结合深色模式和后台权限设计。实际耗电与后台存活因设备、系统和网络而异。</p>
         </details>
         <details class="faq-item">
           <summary>没收到预警怎么办？</summary>
@@ -383,7 +402,7 @@
         </details>
         <details class="faq-item">
           <summary>我的数据隐私安全吗？</summary>
-          <p>应用不收集、不统计、不上报任何个人信息，除网络请求必须的 URL 路径外无任何数据上报行为。详见<a href="disclaimer.html">免责声明与用户协议</a>。</p>
+          <p>应用不含统计、广告或崩溃上报 SDK；位置坐标仅保存在本机，获取地名时可能涉及逆地理编码网络请求。详见<a href="disclaimer.html">免责声明与用户协议</a>。</p>
         </details>
         <details class="faq-item">
           <summary>下载到的一定是最新版吗？</summary>
@@ -395,7 +414,7 @@
 
   <section id="download" class="section download">
     <div class="container">
-      <span class="section-eyebrow">04 / GET DIANGUARD</span>
+      <span class="section-eyebrow">05 / GET DIANGUARD</span>
       <h2 class="section-title">安装前必看</h2>
       <p class="download-version" data-release-version-line>最新版本及发布日期以 <a href="https://github.com/Lokeily/Earthquake-Sentinel/releases/latest">GitHub Release</a> 为准</p>
       <div class="install-steps">
@@ -446,7 +465,7 @@
         <a href="disclaimer.html">免责声明</a>
         <a href="https://github.com/Lokeily/Earthquake-Sentinel" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="footer-copy">© 2026 地震哨兵 Dianguard · 地震预警信息源自中国地震台网中心（经公共聚合转发），请以官方渠道为准。</p>
+      <p class="footer-copy">© 2026 地震哨兵 Dianguard · 数据来源及限制详见项目 README；请以官方预警渠道为准。</p>
     </div>
   </footer>
 

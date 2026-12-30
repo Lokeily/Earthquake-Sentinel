@@ -185,6 +185,7 @@
     const decimals = parseInt(el.getAttribute('data-decimal') || '0', 10);
     const suffix = el.getAttribute('data-suffix') || '';
     const dur = 1500;
+    if (motionQuery.matches) { el.textContent = target.toFixed(decimals) + suffix; return; }
     const start = performance.now();
     (function tick(now) {
       const t = Math.min(1, (now - start) / dur);
@@ -401,8 +402,9 @@
     if (!svg || !curve || !marker) return;
 
     const M = 6.5, R_MIN = 5, R_MAX = 600;
-    const X0 = 38, X1 = 344, Y0 = 210, Y1 = 22, IMIN = 0, IMAX = 9.2;
-    const Iof = (R) => 2.941 + 1.363 * M - 1.494 * Math.log(R + 7);
+    const X0 = 38, X1 = 344, Y0 = 210, Y1 = 22, IMIN = 0, IMAX = 11;
+    // README 川滇西南单分区教学曲线，不用于实际预警。
+    const Iof = (R) => 2.941 + 1.363 * M - 1.494 * Math.log10(R + 7) + 0.5 * 0.67;
     const xOf = (R) => X0 + (R - R_MIN) / (R_MAX - R_MIN) * (X1 - X0);
     const yOf = (I) => Y0 - (I - IMIN) / (IMAX - IMIN) * (Y0 - Y1);
 
@@ -429,9 +431,7 @@
       const I = Iof(R);
       if (valEl) valEl.textContent = I.toFixed(1);
       if (subEl) {
-        let q = '微震感';
-        if (I >= 6) q = '强 · 需避险'; else if (I >= 4) q = '中 · 明显'; else if (I >= 2) q = '弱 · 有感';
-        subEl.textContent = '震级 M ' + M + ' · 距离 R ' + Math.round(R) + ' km · ' + q;
+        subEl.textContent = '单分区示意 · M ' + M + ' · R ' + Math.round(R) + ' km';
       }
     }
 
