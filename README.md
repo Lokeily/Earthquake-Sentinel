@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/badge/version-v1.4.10-2f81f7)](https://github.com/Lokeily/Earthquake-Sentinel/releases)
 [![Platform](https://img.shields.io/badge/platform-Android%205.0%2B-3ddc84)](#8-构建与测试)
 [![Kotlin](https://img.shields.io/badge/Kotlin-100%25-7f52ff)](https://kotlinlang.org)
-[![Tests](https://img.shields.io/badge/tests-84%20passed-2ea043)](#82-测试)
+[![CI](https://github.com/Lokeily/Earthquake-Sentinel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Lokeily/Earthquake-Sentinel/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-orange)](#10-许可声明)
 
 [官网](https://lokeily.github.io/Earthquake-Sentinel/) · [下载最新版](https://github.com/Lokeily/Earthquake-Sentinel/releases) · [更新日志](https://github.com/Lokeily/Earthquake-Sentinel/releases)
@@ -25,7 +25,7 @@
 **但请注意：不再迭代 ≠ 停止维护。以下几点请务必了解：**
 
 1. **设备兼容性**：小区广播预警可能要求设备升级到较新的系统版本，**老设备可能无法兼容**。如果您的设备无法升级到新系统，建议更换新设备；**如果暂时无法承担换机成本，本应用依然是可靠的选择**。
-2. **功能现状**：本应用目前所有功能均正常，相应功能不缺失，日常预警能力完整可用。
+2. **功能现状**：现有功能持续维护。当前源码的构建、单元测试与静态分析结果请见 CI；这不等同于对实时数据源、真机后台运行或每次地震预警的保证。
 3. **持续维护承诺**：我**会持续维护本项目，不会停止**——数据通道与兼容性问题都会持续跟进修复。
 4. **适用场景**：新设备接入官方小区广播后，可能用不到本应用；但**老设备依然用得到**。如果您想节省资源、让老设备继续发挥余热（例如把一台闲置旧手机作为常驻预警终端放在家中），欢迎继续安装使用本软件。
 5. **可用性保障**：随着官方渠道的推进，本应用依赖的各数据源接口随时可能调整或关停，**届时应用可能出现无法使用的情况**。**若遇到无法使用，请通过邮件反馈至 [lokeijmfk@163.com](mailto:lokeijmfk@163.com)**，我会及时维护相应数据通道，尽力保证应用持续可用。
@@ -70,7 +70,7 @@ Dianguard 是一款面向中国大陆的**个人级地震预警 Android 应用**
 | 第三方 SDK | **零**——无统计、无埋点、无崩溃上报、无广告、无推送 SDK |
 | 网络栈 | OkHttp 单例，WSS 长连接 + HTTPS 增量轮询，关键域 SPKI 证书固定 |
 | 数据持久化 | SharedPreferences + 本地 JSON，**不引入数据库** |
-| 单元测试 | 84 项（CoreLogic 78 + 预警链路一致性 6），全部通过 |
+| 单元测试 | 109 项（CoreLogic 98 + 预警链路一致性 6 + 崩溃日志脱敏 5），执行状态见 CI |
 | 代码保护 | R8 代码压缩 + 资源收缩，`keep.xml` 保护动态引用的音频资源 |
 
 ---
@@ -150,8 +150,8 @@ Dianguard 采用"**多路实时源 → 事件归并 → 分区烈度衰减 → �
 
 > ⚠️ **单点风险与自动降级**：CENC/SC/CQ/FJ/CWA 五路均经 Wolfx 镜像分发、共用 `ws-api.wolfx.jp` 网关。该网关故障（如 503）时：
 > ① 每路自动启用**同机构 HTTP 降级轮询**（4s，实测可用），主页显示「HTTP降级·接收中」而非惊悚的「源异常」；
-> ② ICL 官方源（独立域名）始终并行运行，预警不中断；
-> ③ 全部失效时 30s 后启用备用探测源。三层递进，官方直连源始终可用。
+> ② ICL 官方源使用独立域名并行运行，不依赖上述镜像网关；
+> ③ 全部失效时 30s 后启用备用探测源。三层递进，官方直连源独立运行；实际可用性仍受网络、数据源与设备状态影响。
 
 **官方目录源（历史 / 回放权威数据，最高优先级）**
 
@@ -301,7 +301,7 @@ I = A + B·M + C·lg(R + R₀) + 0.5σ
 
 ### 6.4 密钥管理
 
-- 签名密钥 `*.jks` / `local.properties` 均已 `.gitignore` 忽略，**从未进入版本库**
+- 签名密钥 `*.jks` / `*.keystore` 及 `local.properties` / `secrets.properties` 均已 `.gitignore` 忽略，**请勿提交**
 - 签名密码支持环境变量注入（`DIANGUARD_STORE_PASSWORD` 等），CI / 发布时无需落盘明文
 - App **不内置任何第三方 API 密钥**；可选源的 Key 由用户自行注册填写，仅存本机
 
@@ -351,28 +351,40 @@ I = A + B·M + C·lg(R + R₀) + 0.5σ
 
 ### 8.1 构建
 
+环境：JDK 17、Android SDK Platform 34 和 Android Build Tools（通过 Android Studio SDK Manager 安装）。将 SDK 路径保存在本机 `local.properties` 的 `sdk.dir`，或配置 Android SDK 环境变量。仓库使用 Gradle Wrapper 8.9，首次构建从官方 HTTPS 下载并验证 SHA-256，无需预先安装 Gradle。
+
 ```bash
-# 环境：Android SDK 34 / JDK 17 / Gradle 8.9
-./gradlew assembleRelease
+# Linux / macOS：仅需调试包，无需 release 签名密钥
+./gradlew assembleDebug
+# Windows PowerShell：.\gradlew.bat assembleDebug
 ```
 
-产物：`app/build/outputs/apk/release/app-release.apk`
+调试产物：`app/build/outputs/apk/debug/app-debug.apk`。包名为 `com.dianguard.app.debug`，仅供开发、演练与验证；GitHub CI 只构建这一变体。
 
-> 签名凭据优先读取环境变量 `DIANGUARD_KEYSTORE_PATH` / `DIANGUARD_STORE_PASSWORD` / `DIANGUARD_KEY_ALIAS` / `DIANGUARD_KEY_PASSWORD`，回退 `local.properties`。
+正式发版需由维护者保管并配置原发布签名证书后执行 `./gradlew assembleRelease`（Windows：`.\gradlew.bat assembleRelease`）。正式产物：`app/build/outputs/apk/release/app-release.apk`。
+
+> 签名凭据优先读取环境变量 `DIANGUARD_KEYSTORE_PATH` / `DIANGUARD_STORE_PASSWORD` / `DIANGUARD_KEY_ALIAS` / `DIANGUARD_KEY_PASSWORD`；本地回退：密钥库路径、别名读取 `local.properties` 的 `dianguard.keystorePath`、`dianguard.keyAlias`，两项密码读取独立 `secrets.properties` 的 `dianguard.storePassword`、`dianguard.keyPassword`。两个配置文件及签名密钥均不应提交。
+
+> **官网与 APK 标识版本**：新品牌标识已经同步到官网和 main 源码中的五档圆形、方形图标资源，并通过 CI 调试 APK 解包核验。GitHub Releases 的正式 v1.4.10 签名 APK 是此前发布的产物，图标不会自动变化；正式版本未因这次资源和构建维护而重新发布。普通用户仍应使用 [正式版下载](https://github.com/Lokeily/Earthquake-Sentinel/releases/latest)，不要把 CI 演练包当作正式更新。
 
 ### 8.2 测试
 
 ```bash
 ./gradlew testDebugUnitTest   # 单元测试
 ./gradlew lintDebug           # 静态分析质量门禁
+./gradlew assembleDebug       # 调试 APK 构建
+python3 scripts/verify_apk_icons.py app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Windows 使用 `gradlew.bat` 执行同名 Gradle 任务。以上任务与 GitHub CI 的验证流程一致；图标检查使用 Python 3.9+ 标准库。
 
 | 测试类 | 数量 | 覆盖 |
 |--------|------|------|
-| `CoreLogicTest` | 78 | 报文解析 / 烈度衰减 / 等级分级 / 剩余 ETA / 官方 eventId 归并 |
+| `CoreLogicTest` | 98 | 报文解析 / 烈度衰减 / 等级分级 / 剩余 ETA / 官方 eventId 归并 |
 | `ReplayConsistencyTest` | 6 | 逐报序列识别 / 跨源首报不伪序列 / 剩余 ETA 扣除官方延迟 / 非负钳制 |
+| `CrashSaverTest` | 5 | 坐标/地址、Token、WebSocket URL、密钥与密码脱敏，普通日志保留 |
 
-**84 项全部通过，全绿方可发版。**
+上述 109 项为当前源码测试数。CI 校验单元测试、lint、调试 APK 及五档方/圆形 launcher PNG 的资源完整性；通过状态及调试产物见 [Actions](https://github.com/Lokeily/Earthquake-Sentinel/actions)。正式发布前还需真机验证、签名与发布验收。
 
 ---
 
