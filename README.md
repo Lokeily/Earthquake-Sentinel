@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/ic_launcher.png" width="112" height="112" alt="地震哨兵 Dianguard">
+
 # 地震哨兵 · Dianguard
 
 **官方源直连地震预警 —— 让一台闲置手机成为守护家人的秒级预警哨兵**
