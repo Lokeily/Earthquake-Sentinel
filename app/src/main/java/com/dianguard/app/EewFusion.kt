@@ -209,7 +209,7 @@ object EewFusion {
         val confidence = (srcFactor * 0.6 + consistencyFactor * 0.4).coerceIn(0.0, 1.0)
 
         // 版本号：按 quakeKey 独立递增（不同地震事件不互串）
-        val v = eventVersion.getOrDefault(quakeKey, 0) + 1
+        val v = (eventVersion[quakeKey] ?: 0) + 1 // API 21–23 兼容，ConcurrentHashMap 不允许 null 值
         eventVersion[quakeKey] = v
         val isPreliminary = reports.size == 1
 
