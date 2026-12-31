@@ -20,7 +20,9 @@ _git_old/
 archive/
 *.apk
 
-# 本地构建说明（沙箱遗留，不进入公开仓库）
+# 本机生成的构建日志和说明（可能包含绝对路径，不进入公开仓库）
+*.log
+*.log.*
 BUILD.md
 build_log.txt
 
